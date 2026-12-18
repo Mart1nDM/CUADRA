@@ -9,3 +9,4 @@ window.CUADRA_CONFIG = {
   metaNegocios: 10,
   metaRepartidores: 20
 };
+
