@@ -482,10 +482,8 @@ td select{min-height:40px;padding:4px 8px;font-size:14px;width:auto}
  <span class="wm" role="img" aria-label="Quadra"><svg class="lq" aria-hidden="true"><use href="#logo-q"/></svg><svg class="lw" aria-hidden="true"><use href="#logo-palabra"/></svg></span>
  <div class="links2">
   <span>quadraapp.com.ar · Marcos Juárez, Córdoba</span>
-  <!-- TODO(privacidad): link a la política de privacidad (Ley 25.326) -->
-  <span>Política de privacidad (pronto)</span>
-  <!-- TODO(contacto): correo o WhatsApp visible -->
-  <span>Contacto (pronto)</span>
+  <a href="privacidad.html">Política de privacidad</a>
+  <a href="mailto:hola@quadraapp.com.ar">hola@quadraapp.com.ar</a>
   <a class="pn" href="#panel">Panel</a>
  </div>
 </div></footer>
@@ -591,7 +589,7 @@ const fieldHtml = (t, f) => {
 for (const t of Object.keys(FORMS)) {
  $('f-'+t).innerHTML = `<div class="fields">${FORMS[t].map(f=>fieldHtml(t,f)).join('')}</div>
  <div class="hp" aria-hidden="true"><label for="${t}-web">Web</label><input type="text" id="${t}-web" name="web" tabindex="-1" autocomplete="off"></div>
- <label class="consent"><input type="checkbox" id="${t}-ok" name="ok"><span>Acepto que Quadra guarde estos datos para contactarme sobre el lanzamiento y la prueba piloto. Puedo pedir que los borren cuando quiera.</span></label>
+ <label class="consent"><input type="checkbox" id="${t}-ok" name="ok"><span>Acepto que Quadra guarde estos datos para contactarme sobre el lanzamiento y la prueba piloto. Puedo pedir que los borren cuando quiera. <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
  <span class="err" id="${t}-ok-e"></span>
  <div class="formfoot"><button class="btn p" type="submit">${BTN[t]}</button><span class="err" id="${t}-send-e" role="alert"></span></div>`;
 }
