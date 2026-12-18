@@ -10,12 +10,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#3A1846">
+<script>try{const t=localStorage.getItem('quadra-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="canonical" href="https://quadraapp.com.ar/privacidad.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800;900&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFF4E2,#170B1C);--card:light-dark(#FFFFFF,#26132D);--ink:light-dark(#1D1022,#FBEEDD);--soft:light-dark(#6B5570,#C3B0C6);--line:light-dark(#EAD9C2,#3D2545);--mus:#F4B42A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
 a{color:inherit;text-underline-offset:3px}
