@@ -14,7 +14,7 @@ const UUID = /^[0-9a-f-]{36}$/i;
 function mail(nombre: string, link: string) {
   return `<!doctype html><html><body style="margin:0;background:#FFF4E2;font-family:Arial,sans-serif;color:#1D1022">
   <div style="max-width:520px;margin:0 auto;padding:32px 24px">
-    <div style="font-size:26px;font-weight:800;color:#3A1846">quadra</div>
+    <img src="${SITE}/logo-mail.png" width="160" height="59" alt="Quadra" style="display:block;border:0;outline:none">
     <h1 style="font-size:24px;margin:24px 0 8px">¡Hola, ${esc(nombre.split(" ")[0])}! Recibimos tus datos.</h1>
     <p style="font-size:16px;line-height:1.5">Gracias por preinscribirte en Quadra. Confirmá tu correo con este botón:</p>
     <p style="margin:24px 0"><a href="${link}" style="background:#F4B42A;color:#1D1022;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;display:inline-block">Confirmar mi correo</a></p>
