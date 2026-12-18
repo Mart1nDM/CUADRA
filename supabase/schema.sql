@@ -61,6 +61,8 @@ grant select, insert on public.comentarios to anon, authenticated;
 grant update, delete on public.comentarios to authenticated;
 grant select on public.admins to authenticated;
 grant execute on function public.es_admin() to anon, authenticated;
+-- La función de correo (Edge Function "confirmar") usa service_role: marca el correo enviado y el verificado.
+grant select, insert, update, delete on all tables in schema public to service_role;
 
 -- Cualquiera puede preinscribirse, pero no leer ni tocar estado/notas
 drop policy if exists "preinscribirse" on public.preinscripciones;

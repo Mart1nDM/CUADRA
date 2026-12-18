@@ -29,10 +29,12 @@ Deno.serve(async (req) => {
     const t = url.searchParams.get("t") ?? "";
     let ok = false;
     if (UUID.test(t)) {
-      const { data } = await sb.from("preinscripciones").update({ email_verificado: true })
+      const { data, error } = await sb.from("preinscripciones").update({ email_verificado: true })
         .eq("token_verificacion", t).select("id");
-      ok = !!data?.length;
-    }
+      if (error) console.error("verificar: no se pudo actualizar", error);
+      else if (!data?.length) console.warn("verificar: ningún registro con ese token");
+      ok = !error && !!data?.length;
+    } else console.warn("verificar: token con formato inválido");
     return Response.redirect(`${SITE}/#${ok ? "verificado" : "verificacion-fallida"}`, 302);
   }
   if (req.method !== "POST" || req.headers.get("x-webhook-secret") !== Deno.env.get("WEBHOOK_SECRET")) {
@@ -46,7 +48,12 @@ Deno.serve(async (req) => {
     headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, to: [record.email], subject: "Recibimos tu preinscripción en Quadra", html: mail(record.nombre, link) }),
   });
-  if (!r.ok) return new Response(await r.text(), { status: 502 });
-  await sb.from("preinscripciones").update({ correo_enviado_at: new Date().toISOString() }).eq("id", record.id);
+  if (!r.ok) {
+    const detalle = await r.text();
+    console.error("resend: no se pudo enviar", r.status, detalle);
+    return new Response(detalle, { status: 502 });
+  }
+  const { error } = await sb.from("preinscripciones").update({ correo_enviado_at: new Date().toISOString() }).eq("id", record.id);
+  if (error) console.error("marcar correo enviado: no se pudo actualizar", error);
   return new Response("ok");
 });
