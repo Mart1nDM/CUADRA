@@ -5,8 +5,7 @@
 
 # Supabase CLI
 supabase/.temp/
-landing/supabase/.temp/
-landing/supabase/.branches/
+supabase/.branches/
 
 # Node / Next.js (para la app futura)
 node_modules/
@@ -26,3 +25,13 @@ Thumbs.db
 desktop.ini
 .vscode/*
 !.vscode/extensions.json
+
+# Instrucciones internas y para agentes (quedan solo en la PC, no se suben)
+CLAUDE.md
+AGENTS.md
+GUIA-PUBLICAR.md
+REDISENO-LANDING.md
+docs/
+.claude/
+.cursor/
+.github/copilot-instructions.md

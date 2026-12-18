@@ -3,142 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuadra · Preinscripción</title>
-<meta name="claude:search" content="Landing de preinscripción para una app de delivery local: comercios, repartidores y vecinos dejan sus datos en formularios por pestañas. Incluye un panel privado con totales, metas de la prueba piloto, gráficos de registros por día, localidad, vehículo y disponibilidad, y una tabla para marcar seleccionados. Estilo berenjena, mostaza y crema, similar a una página de lanzamiento o lista de espera.">
-<meta name="description" content="Cuadra, delivery de tu ciudad. Preinscribí tu comercio, sumate como repartidor o dejá tus datos para enterarte del lanzamiento.">
+<title>Quadra · Tu comida, a unas cuadras</title>
+<meta name="claude:search" content="Landing de lista de espera para una app de delivery de comida de pueblo: portada berenjena con maqueta de celular, franja mostaza, ventajas, paso a paso para cliente, local y repartidor, y tres tarjetas que abren formularios en ventanas modales. Incluye comentarios con estrellas, preguntas frecuentes y un panel privado con totales, metas del piloto, gráficos y tabla de seleccionados. Colores berenjena, mostaza y crema, logo de Q cuadrada.">
+<meta name="description" content="Tu comida, a unas cuadras. Quadra es el delivery hecho en Marcos Juárez, Leones y General Roca. Anotate en la lista de espera, sumá tu local o postulate para repartir.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#3A1846">
-<meta property="og:title" content="Cuadra · Preinscripción">
-<meta property="og:description" content="Delivery de tu ciudad. Preinscribí tu comercio, sumate como repartidor o enterate del lanzamiento.">
-<meta property="og:image" content="https://cuadra.com.ar/logo-berenjena.png">
-<meta property="og:url" content="https://cuadra.com.ar/">
+<meta property="og:title" content="Quadra · Tu comida, a unas cuadras">
+<meta property="og:description" content="El delivery hecho en Marcos Juárez, Leones y General Roca. Anotate en la lista de espera.">
+<meta property="og:image" content="https://quadraapp.com.ar/logo-berenjena.png">
+<meta property="og:url" content="https://quadraapp.com.ar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light dark;
- --bg:light-dark(#FFF4E2,#1D1022);--bg2:light-dark(#FBE7C6,#2A1733);--card:light-dark(#FFFFFF,#2F1A3A);
- --ink:light-dark(#1D1022,#FFF4E2);--soft:light-dark(#5B4766,#CDBBD6);--line:light-dark(#E8D6BC,#4A2F57);
- --plum:light-dark(#3A1846,#26102F);--plumtxt:#FFF4E2;--mus:#F4B42A;--musink:#1D1022;--err:light-dark(#B3261E,#FF8A80);--ok:light-dark(#2E6B3A,#8BD49A)}
+ --bg:light-dark(#FFF4E2,#170B1C);--bg2:light-dark(#FBE7C6,#22102A);--card:light-dark(#FFFFFF,#26132D);
+ --ink:light-dark(#1D1022,#FBEEDD);--soft:light-dark(#6B5570,#C3B0C6);--line:light-dark(#EAD9C2,#3D2545);
+ --plum:#3A1846;--hero:light-dark(#3A1846,#22102A);--plumtxt:#FFF4E2;--mus:#F4B42A;--musink:#1D1022;
+ --lila:#D6B3DC;--amar:#FFD98A;--err:light-dark(#B3261E,#FF8A80);--ok:light-dark(#2E6B3A,#8BD49A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(36px,6vw,56px);font-weight:800}h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:20px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(42px,6.4vw,76px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,50px);font-weight:900}
+h3{font-size:21px;font-weight:800}
 a{color:inherit}p{margin:0 0 1em}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.wrap,.in{max-width:1180px;margin:0 auto}
+.wrap{padding:0 clamp(16px,4vw,40px)}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mus);color:var(--musink);font-weight:700;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--mus);color:var(--musink);font:800 17px Gabarito,sans-serif;cursor:pointer;text-decoration:none}
+.btn.o,.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.p{background:var(--plum);color:#FFF4E2}
+:root:not([data-theme=light]) .btn.p{background:light-dark(var(--plum),var(--mus));color:light-dark(#FFF4E2,#1D1022)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
 .btn:disabled{opacity:.6;cursor:wait}
+.wm{font-size:28px;font-weight:900;display:flex;align-items:center;gap:9px;text-decoration:none;margin:0}
+.wm svg{flex:none}
 
-/* header */
-header{background:var(--plum);color:var(--plumtxt);position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:800 26px Gabarito,sans-serif;text-decoration:none;color:var(--plumtxt)}
-.logo svg{width:34px;height:34px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{background:#ffffff1f}
-@media(max-width:760px){nav .hide-m{display:none}}
+/* ---------- landing (maqueta aprobada: docs/landing-referencia.html) ---------- */
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.sub{color:var(--soft);font-size:19px;margin-top:12px;max-width:52ch}
+/* barra */
+nav.top{position:sticky;top:0;z-index:20;background:var(--hero);color:#FFF4E2;padding:12px max(5vw,16px)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.links{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);font-weight:600}
+.links a{text-decoration:none}.links a:not(.btn){padding:10px 0}
+.links a:not(.btn):hover{color:var(--mus)}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+/* portada */
+.hero{background:var(--hero);color:#FFF4E2;padding-top:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{margin:0}.hero h1 span{color:var(--mus)}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#EAD8EC;margin:20px 0 28px;max-width:34ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{background:#FFFFFF17;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.grid{position:absolute;inset:0;opacity:.09;pointer-events:none;background:linear-gradient(90deg,#fff 0 6px,transparent 6px) 0 0/90px 90px,linear-gradient(#fff 0 6px,transparent 6px) 0 0/90px 90px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+/* celular */
+.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:9/18.6;background:#120914;border-radius:44px;padding:12px;box-shadow:0 40px 80px #0008,inset 0 0 0 2px #FFFFFF22;position:relative;z-index:1;transform:rotate(-3deg)}
+.scr{height:100%;background:#FFF4E2;border-radius:33px;overflow:hidden;color:#1D1022;display:flex;flex-direction:column}
+.scr .hd{background:var(--plum);color:#FFF4E2;padding:24px 16px 16px}
+.scr .hd small{color:#E3CFE5;font-size:13px}
+.scr .hd b{display:block;font-family:Gabarito,sans-serif;font-size:21px;margin-top:10px}
+.role{margin:10px 12px 0;background:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:#1D1022;border:0;text-align:left;font:inherit;width:calc(100% - 24px);transition:transform .2s,box-shadow .2s}
+.role:hover{transform:translateX(3px);box-shadow:0 6px 18px #3A184622}
+.role i{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;color:#1D1022}
+.role i svg{width:22px;height:22px}
+.role b{display:block;font-family:Gabarito,sans-serif;font-size:16px}
+.role em{font-style:normal;font-size:13px;color:#6B5570;line-height:1.35;display:block}
+.scr .tab{margin-top:auto;background:#fff;display:flex;justify-content:space-around;padding:12px 0 16px;font-weight:700;font-size:13px;color:#8C7890}
+.scr .tab .on{color:var(--plum)}
+/* franja lista de espera */
+.strip{background:var(--mus);color:#1D1022;padding:22px max(5vw,16px)}
+.strip .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px}
+.strip h3{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px}
+.strip p{font-weight:500;margin:0}
+.strip .btn.p{background:var(--plum);color:#FFF4E2}
+/* ventajas */
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
+.adv article{background:var(--card);border-radius:22px;padding:26px;border:1.5px solid var(--line)}
+.ico{width:52px;height:52px;border-radius:15px;background:var(--plum);color:var(--mus);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:28px;height:28px}
+.adv p{color:var(--soft);margin:8px 0 0}
+/* cómo funciona */
+.how{background:var(--hero);color:#FFF4E2}
+.how .sub{color:#D9C5DC}
+.leg{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px}
+.leg span{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.leg i{width:14px;height:14px;border-radius:4px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.step{background:#FFFFFF10;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.step .n{width:48px;height:48px;border-radius:14px;background:var(--mus);color:#1D1022;display:grid;place-items:center;font-family:Gabarito,sans-serif;font-weight:900;font-size:24px}
+.step h3{font-size:22px;margin:0}
+.who{border-radius:14px;padding:12px 14px;background:#00000026;border-left:5px solid var(--c)}
+.who b{display:block;font-size:14px;margin-bottom:2px}
+.who p{font-size:15px;color:#EAD8EC;line-height:1.45;margin:0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.r-cli{--c:#F4B42A}.r-loc{--c:#D6B3DC}.r-rep{--c:#FFD98A}
+/* sumate */
+.join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.join article{background:var(--card);border-radius:24px;padding:28px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.join article h3{margin:0}
+.join article.hl{background:var(--plum);color:#FFF4E2;border-color:var(--plum)}
+.join article.hl p{color:#E3CFE5}
+.join .ico{width:56px;height:56px;border-radius:16px;background:var(--mus);color:#1D1022;margin:0}
+.join .ico svg{width:30px;height:30px}
+.join p{color:var(--soft);flex:1;margin:0}
+.join .btn{margin-top:8px}
+@media(max-width:900px){.join{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.join article,.adv article{transition:transform .2s}.join article:hover,.adv article:hover{transform:translateY(-3px)}}
+/* cómo sigue (piloto) */
+.alt{background:var(--bg2)}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+@media(max-width:980px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pasos{grid-template-columns:minmax(0,1fr)}}
+.paso{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.paso .when{display:inline-block;font:800 14px Gabarito,sans-serif;background:var(--line);padding:4px 10px;border-radius:8px;margin-bottom:12px}
+.paso.now .when{background:var(--mus);color:var(--musink)}
+.paso h3{margin:0 0 6px}.paso p{color:var(--soft);margin:0;font-size:16px}
+.otra{color:var(--soft);margin:22px 0 0}
 
-/* hero */
-.hero{background:var(--plum);color:var(--plumtxt);padding:32px 0 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end}
-.hero p.lead{font-size:19px;max-width:34ch;color:#F2E3EE}
-.hero .txt{padding-bottom:48px}
-.pill{display:inline-block;background:var(--mus);color:var(--musink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.choice{display:block;text-decoration:none;background:#ffffff14;border:2px solid #ffffff2e;border-radius:18px;padding:14px;color:var(--plumtxt);transition:.15s}
-.choice:hover{border-color:var(--mus);background:#ffffff22}
-.choice b{display:block;font:700 18px Gabarito,sans-serif}.choice span{font-size:14px;color:#E6D3E2}
-.hero svg.ill{width:100%;height:auto;display:block}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}.hero svg.ill{max-height:300px}}
-@media(max-width:520px){.choices{grid-template-columns:minmax(0,1fr)}}
-
-section{padding:64px 0}
-.band2{background:var(--bg2)}
-
-/* forms */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
-.tab{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.tab[aria-selected=true]{background:var(--plum);color:var(--plumtxt);border-color:var(--plum)}
-:root[data-theme=dark] .tab[aria-selected=true]{border-color:var(--mus)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{border-color:var(--mus)}}
-.formgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;margin-top:24px;align-items:start}
-@media(max-width:900px){.formgrid{grid-template-columns:minmax(0,1fr)}}
-form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+/* formularios (modales y comentarios) */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
 @media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
-label.l,legend.l{font-weight:600;font-size:15px;padding:0}
+label.l,legend.l{font-weight:700;font-size:14px;padding:0}
 .req::after{content:" *";color:var(--err)}
 .hint{font-size:13px;color:var(--soft)}
-input[type=text],input[type=tel],input[type=email],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
 textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--mus);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--mus);outline:none;box-shadow:0 0 0 3px #F4B42A40}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer}
-.opt input:checked+span{background:var(--mus);border-color:var(--mus);color:var(--musink);font-weight:600}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer}
+.opt input:checked+span{background:var(--mus);border-color:var(--mus);color:var(--musink);font-weight:700}
 .opt input:focus-visible+span{outline:3px solid var(--mus);outline-offset:2px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 6px;font-size:14px;color:var(--soft)}
 .consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--plum)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.err{color:var(--err);font-size:14px;font-weight:600;min-height:1.2em}
+.err{color:var(--err);font-size:14px;font-weight:600}
+.f .err:empty{display:none}
 .f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
 .f.bad .opt span{border-color:var(--err)}
-.formfoot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
-.done{text-align:center;padding:24px 8px}
-.done svg{width:72px;height:72px}
-.side h3{margin-top:0}
-.side ul{padding-left:20px;margin:0 0 1em}.side li{margin-bottom:6px}
-.modenote{font-size:13px;color:var(--soft);margin-top:10px}
+.formfoot{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:12px}
+.done{text-align:center;padding:30px 8px 8px}
+.done svg{width:64px;height:64px}
+.done h3{font-size:26px;margin:12px 0 6px}.done p{color:var(--soft);max-width:42ch;margin:0 auto 20px}
+.modenote,.mnote{font-size:13px;color:var(--soft);margin:10px 0 0}
+.modenote:empty{display:none}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.step{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
-.step .when{font:800 15px Gabarito,sans-serif;color:var(--plum);background:var(--mus);display:inline-block;padding:4px 10px;border-radius:8px;color:var(--musink);margin-bottom:10px}
-.track{height:10px;border-radius:99px;background:var(--line);margin-top:28px;overflow:hidden}
-.track i{display:block;height:100%;width:34%;background:var(--mus)}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
-.big{font:800 clamp(40px,6vw,64px)/1 Gabarito,sans-serif}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
-.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.towns span{background:var(--plum);color:var(--plumtxt);padding:8px 14px;border-radius:999px;font-weight:600}
+/* modal */
+dialog.modal{border:0;padding:0;border-radius:26px;width:min(600px,calc(100vw - 24px));max-width:none;max-height:min(880px,calc(100dvh - 40px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0007;overflow:hidden}
+dialog.modal[open]{display:flex;flex-direction:column}
+dialog.modal::backdrop{background:#1D1022B3;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.mh{background:var(--plum);color:#FFF4E2;padding:24px 24px 20px;position:relative;flex:none}
+.mh .tag{display:inline-block;background:var(--mus);color:#1D1022;font-weight:800;font-size:13px;border-radius:99px;padding:3px 11px;margin-bottom:12px}
+.mh h2{font-size:28px;font-weight:900;margin:0;padding-right:48px}
+.mh p{color:#E3CFE5;margin:8px 0 0;font-size:16px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:0;background:#FFFFFF1C;color:#FFF4E2;display:grid;place-items:center}
+.x:hover{background:#FFFFFF33}.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.mbody{overflow-y:auto;overscroll-behavior:contain;padding:20px 24px 24px;flex:1}
+.modal .formfoot .btn{width:100%}
+.modal .formfoot .err:empty{display:none}
+@media(max-width:600px){dialog.modal{width:100%;height:100%;max-height:none;border-radius:0;margin:0;inset:0}.mh{padding:20px 18px 18px}.mbody{padding:18px 18px 28px}}
 
-/* reviews */
-.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-@media(max-width:820px){.rev{grid-template-columns:minmax(0,1fr)}}
-.stars{display:flex;gap:6px}.stars svg{width:40px;height:40px}
+/* comentarios */
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:860px){.rev{grid-template-columns:minmax(0,1fr)}}
+#f-com{margin-top:24px}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:24px;color:var(--soft)}
-.com{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
-.com .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
-.com .st{color:#B9820F;letter-spacing:2px}:root[data-theme=dark] .com .st{color:var(--mus)}
+.com{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.com .who2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.com .st{color:light-dark(#9A6A00,var(--mus));letter-spacing:2px}
 .com p{margin:6px 0 0;overflow-wrap:anywhere}
 .com .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 
-details.q{border-bottom:1px solid var(--line);padding:14px 0}
-details.q summary{font-weight:700;cursor:pointer;font-size:17px;min-height:32px}
+/* preguntas */
+details.q{border-bottom:1.5px solid var(--line);padding:16px 0}
+details.q summary{font-weight:700;cursor:pointer;font-size:18px;min-height:32px}
 details.q p{margin:10px 0 0;color:var(--soft)}
 
-footer{background:var(--plum);color:var(--plumtxt);padding:36px 0;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer a{color:var(--plumtxt)}
+/* pie */
+footer{background:#1D1022;color:#CDB9CF;padding:40px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .wm{color:#FFF4E2}
+footer a{color:#CDB9CF}
+footer .links2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+footer .pn{opacity:.6;text-decoration:none}
 
+/* aparición */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+.mbody:has(#done:not([hidden])) .mnote{display:none}
 /* panel */
 #panel{display:none;padding:32px 0 64px}
 body.is-panel #panel{display:block}
 body.is-panel main{display:none}
+#panel .card{border-radius:24px;padding:clamp(18px,3vw,32px)}
 .ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
@@ -186,176 +262,134 @@ td select{min-height:40px;padding:4px 8px;font-size:14px;width:auto}
 <script src="config.js"></script>
 </head>
 <body>
-<header>
- <div class="wrap">
-  <a class="logo" href="#inicio" aria-label="Cuadra, inicio">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#F4B42A"/><rect x="9" y="9" width="17" height="17" rx="5" fill="none" stroke="#3A1846" stroke-width="3.2"/><circle cx="29" cy="29" r="6.5" fill="#FFF4E2"/></svg>
-   Cuadra
-  </a>
-  <nav aria-label="Secciones">
-   <a href="#sumate">Preinscribirme</a>
-   <a class="hide-m" href="#piloto">Prueba piloto</a>
-   <a class="hide-m" href="#opiniones">Comentarios</a>
-   <a class="hide-m" href="#preguntas">Preguntas</a>
-  </nav>
- </div>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <!-- Logo Q cuadrada (AGENTS.md). Para cambiar el logo, cambiá solo este símbolo. -->
+ <symbol id="logo-q" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="11" fill="#F4B42A"/><rect x="9.5" y="9.5" width="19" height="19" rx="6" fill="none" stroke="#3A1846" stroke-width="4"/><path d="M24 24l8.5 8.5" stroke="#3A1846" stroke-width="4" stroke-linecap="round"/><circle cx="32.5" cy="32.5" r="4.2" fill="#FFF4E2"/></symbol>
+ <symbol id="logo-q-ok" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="11" fill="#3A1846"/><rect x="9.5" y="9.5" width="19" height="19" rx="6" fill="none" stroke="#F4B42A" stroke-width="4"/><path d="M24 24l8.5 8.5" stroke="#F4B42A" stroke-width="4" stroke-linecap="round"/><circle cx="32.5" cy="32.5" r="4.2" fill="#F4B42A"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1-5H5zM5 10v9h14v-9M10 19v-5h4v5"/></symbol>
+ <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l2 8"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
 
-<main id="inicio">
- <div class="hero">
-  <div class="wrap">
-   <div class="txt">
-    <span class="pill">Preinscripción abierta</span>
-    <h1>El delivery de tu ciudad, hecho con los de tu cuadra</h1>
-    <p class="lead">Estamos armando Cuadra en Marcos Juárez, Leones y General Roca. Anotate ahora y sé de los primeros comercios y repartidores en probarla.</p>
-    <div class="choices">
-     <a class="choice" href="#negocio" data-go="negocio"><b>Tengo un comercio</b><span>Quiero vender por Cuadra</span></a>
-     <a class="choice" href="#repartidor" data-go="repartidor"><b>Quiero repartir</b><span>Trabajar en mis horarios</span></a>
-     <a class="choice" href="#interesado" data-go="interesado"><b>Quiero pedir</b><span>Avisame cuando lance</span></a>
+<nav class="top" aria-label="Principal"><div class="in">
+ <a class="wm" href="#inicio" aria-label="Quadra, inicio"><svg width="34" height="34" aria-hidden="true"><use href="#logo-q"/></svg><span>quadra</span></a>
+ <div class="links"><a href="#ventajas">Ventajas</a><a href="#como">Cómo funciona</a><a class="btn" href="#sumate">Sumate</a></div>
+</div></nav>
+
+<main>
+ <header class="band hero" id="inicio">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="in">
+   <div>
+    <h1>Tu comida, a unas <span>cuadras.</span></h1>
+    <p class="lead">El delivery hecho en Marcos Juárez, Leones y General Roca. Pedí a los locales del pueblo y seguí tu pedido hasta la puerta.</p>
+    <div class="cta"><a class="btn" href="#interesado" data-go="interesado">Anotarme para probarla</a><a class="btn o" href="#como">Ver cómo funciona</a></div>
+    <div class="chips"><span>Marcos Juárez</span><span>Leones</span><span>General Roca</span></div>
+   </div>
+   <div class="phone" role="group" aria-label="Maqueta de la app">
+    <div class="scr">
+     <div class="hd"><span class="wm" style="font-size:22px"><svg width="24" height="24" aria-hidden="true"><use href="#logo-q"/></svg><span>quadra</span></span><small>Marcos Juárez, Córdoba</small><b>¿Cómo querés usarla?</b></div>
+     <a class="role" href="#interesado" data-go="interesado"><i style="background:#F4B42A"><svg aria-hidden="true"><use href="#i-user"/></svg></i><div><b>Quiero pedir</b><em>Elegí el local, armá el pedido y seguilo hasta tu puerta.</em></div></a>
+     <a class="role" href="#negocio" data-go="negocio"><i style="background:#D6B3DC"><svg aria-hidden="true"><use href="#i-store"/></svg></i><div><b>Tengo un local</b><em>Recibí pedidos ordenados, sin cortar el teléfono.</em></div></a>
+     <a class="role" href="#repartidor" data-go="repartidor"><i style="background:#FFD98A"><svg aria-hidden="true"><use href="#i-bike"/></svg></i><div><b>Quiero repartir</b><em>Elegí tus horarios y ganá con cada envío.</em></div></a>
+     <div class="tab" aria-hidden="true"><span class="on">Inicio</span><span>Pedidos</span><span>Perfil</span></div>
     </div>
    </div>
-   <svg class="ill" viewBox="0 0 560 400" role="img" aria-label="Ilustración de una cuadra con comercios y un repartidor en moto">
-    <rect x="0" y="0" width="560" height="400" fill="none"/>
-    <circle cx="440" cy="80" r="40" fill="#F4B42A" opacity=".9"/>
-    <!-- edificios -->
-    <g>
-     <rect x="20" y="150" width="130" height="190" rx="6" fill="#5A2B6B"/>
-     <rect x="20" y="138" width="130" height="22" rx="6" fill="#F4B42A"/>
-     <text x="85" y="154" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="14" fill="#1D1022">PIZZERÍA</text>
-     <rect x="40" y="250" width="50" height="90" rx="4" fill="#1D1022"/>
-     <rect x="100" y="250" width="34" height="40" rx="4" fill="#FFF4E2" opacity=".85"/>
-     <rect x="38" y="180" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".55"/><rect x="100" y="180" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".55"/>
-     <path d="M20 232h130l-12 16H32z" fill="#F4B42A"/>
-    </g>
-    <g>
-     <rect x="160" y="110" width="150" height="230" rx="6" fill="#4A1F59"/>
-     <rect x="160" y="226" width="150" height="22" rx="0" fill="#FFF4E2"/>
-     <text x="235" y="242" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="14" fill="#3A1846">ROTISERÍA</text>
-     <rect x="180" y="130" width="30" height="34" rx="4" fill="#F4B42A" opacity=".8"/><rect x="220" y="130" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="260" y="130" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/>
-     <rect x="180" y="176" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="220" y="176" width="30" height="34" rx="4" fill="#F4B42A" opacity=".8"/><rect x="260" y="176" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/>
-     <rect x="180" y="262" width="110" height="50" rx="4" fill="#FFF4E2" opacity=".85"/>
-     <rect x="215" y="300" width="40" height="40" fill="#1D1022"/>
-    </g>
-    <g>
-     <rect x="320" y="170" width="120" height="170" rx="6" fill="#5A2B6B"/>
-     <path d="M320 232h120v18H320z" fill="#F4B42A"/>
-     <text x="380" y="246" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="13" fill="#1D1022">HELADERÍA</text>
-     <rect x="336" y="190" width="40" height="30" rx="4" fill="#FFF4E2" opacity=".5"/><rect x="386" y="190" width="40" height="30" rx="4" fill="#FFF4E2" opacity=".5"/>
-     <rect x="340" y="262" width="80" height="78" rx="4" fill="#1D1022"/>
-     <rect x="450" y="200" width="96" height="140" rx="6" fill="#4A1F59"/>
-     <rect x="462" y="216" width="30" height="30" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="504" y="216" width="30" height="30" rx="4" fill="#F4B42A" opacity=".8"/>
-     <rect x="470" y="276" width="56" height="64" rx="4" fill="#FFF4E2" opacity=".8"/>
-    </g>
-    <!-- vereda y calle -->
-    <rect x="0" y="340" width="560" height="14" fill="#F4B42A"/>
-    <rect x="0" y="354" width="560" height="46" fill="#1D1022"/>
-    <g stroke="#FFF4E2" stroke-width="4" stroke-dasharray="26 22" opacity=".6"><path d="M0 378h560"/></g>
-    <!-- recorrido -->
-    <path d="M85 232 C 140 90, 330 60, 470 180" fill="none" stroke="#F4B42A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-    <circle cx="85" cy="232" r="7" fill="#F4B42A"/><circle cx="498" cy="196" r="7" fill="#F4B42A"/>
-    <!-- moto -->
-    <g transform="translate(250 300)">
-     <circle cx="20" cy="56" r="16" fill="#1D1022" stroke="#FFF4E2" stroke-width="5"/>
-     <circle cx="104" cy="56" r="16" fill="#1D1022" stroke="#FFF4E2" stroke-width="5"/>
-     <path d="M20 56 L50 30 H92 L104 56" fill="none" stroke="#F4B42A" stroke-width="8" stroke-linejoin="round"/>
-     <path d="M40 34 h44 a10 10 0 0 1 10 10 v4 H34z" fill="#F4B42A"/>
-     <rect x="6" y="0" width="40" height="34" rx="6" fill="#F4B42A" stroke="#1D1022" stroke-width="3"/>
-     <path d="M14 13h24M26 4v26" stroke="#3A1846" stroke-width="3"/>
-     <circle cx="78" cy="-6" r="13" fill="#FFF4E2"/>
-     <path d="M66 -10 a12 12 0 0 1 24 0 z" fill="#F4B42A"/>
-     <path d="M74 8 L62 32 H90 L86 8z" fill="#FFF4E2"/>
-     <path d="M86 14 L100 26" stroke="#FFF4E2" stroke-width="6" stroke-linecap="round"/>
-    </g>
-   </svg>
   </div>
- </div>
+ </header>
 
- <section id="sumate">
-  <div class="wrap">
-   <h2>Preinscribite en dos minutos</h2>
-   <p style="max-width:60ch;color:var(--soft)">Elegí qué te trae a Cuadra. Te va a llegar un correo para confirmar tus datos. Cuando termine el período de selección, te escribimos para contarte cómo sigue.</p>
-   <div class="tabs" role="tablist" aria-label="Tipo de preinscripción">
-    <button class="tab" role="tab" id="t-negocio" aria-controls="formwrap" data-t="negocio">Comercio</button>
-    <button class="tab" role="tab" id="t-repartidor" aria-controls="formwrap" data-t="repartidor">Repartidor</button>
-    <button class="tab" role="tab" id="t-interesado" aria-controls="formwrap" data-t="interesado">Vecino</button>
-   </div>
-   <div class="formgrid">
-    <div id="formwrap" role="tabpanel">
-     <form class="card" id="f-negocio" data-tipo="negocio" novalidate></form>
-     <form class="card" id="f-repartidor" data-tipo="repartidor" novalidate hidden></form>
-     <form class="card" id="f-interesado" data-tipo="interesado" novalidate hidden></form>
-     <div class="card done" id="done" hidden>
-      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#F4B42A"/><path d="M22 37l10 10 18-22" fill="none" stroke="#1D1022" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3 id="done-t">¡Listo, ya estás anotado!</h3>
-      <p id="done-p">Te vamos a escribir por WhatsApp en los próximos días.</p>
-      <button class="btn ghost sm" id="again" type="button">Cargar otra preinscripción</button>
-     </div>
-     <p class="modenote" id="modenote"></p>
+ <section class="strip"><div class="in">
+  <div><h3>Lista de espera abierta</h3><p>Los primeros en anotarse prueban la app antes que nadie, cuando arranque el piloto.</p></div>
+  <a class="btn p" href="#interesado" data-go="interesado">Quiero estar en la lista</a>
+ </div></section>
+
+ <section class="band" id="ventajas"><div class="in">
+  <h2 class="rv">Pedir en el pueblo, sin vueltas</h2>
+  <p class="sub rv">Lo que cambia para vos, para el local de la esquina y para quien te lo trae.</p>
+  <div class="adv">
+   <article class="rv"><div class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Chau agenda de números</h3><p>Todos los locales del pueblo en un solo lugar, con menú y precios al día. Pedís sin mandar audios ni esperar que contesten.</p></article>
+   <article class="rv"><div class="ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></div><h3>Sabés cuándo llega</h3><p>Ves en qué paso está tu pedido: aceptado, en preparación, en camino. Abrís la puerta justo a tiempo.</p></article>
+   <article class="rv"><div class="ico"><svg aria-hidden="true"><use href="#i-casa"/></svg></div><h3>Hecho acá</h3><p>Una app pensada para los locales y la gente del pueblo, no para una gran ciudad.</p></article>
+  </div>
+ </div></section>
+
+ <section class="band how" id="como"><div class="in">
+  <h2 class="rv">Cómo funciona un pedido</h2>
+  <p class="sub rv">Cuatro pasos, y en cada uno sabés qué hace cada parte.</p>
+  <div class="leg"><span><i style="background:#F4B42A"></i>Cliente</span><span><i style="background:#D6B3DC"></i>Local</span><span><i style="background:#FFD98A"></i>Repartidor</span></div>
+  <ol class="steps" style="list-style:none;padding:0">
+   <li class="step rv"><div class="n" aria-hidden="true">1</div><h3>El pedido</h3>
+    <div class="who r-cli"><b>Cliente</b><p>Elegís el local y lo que querés, ponés tu dirección y confirmás.</p></div>
+    <div class="who r-loc"><b>Local</b><p>Te suena el pedido con el detalle completo y el total.</p></div></li>
+   <li class="step rv"><div class="n" aria-hidden="true">2</div><h3>La cocina</h3>
+    <div class="who r-loc"><b>Local</b><p>Lo aceptás y avisás cuánto tarda. Si no podés, lo rechazás y el cliente se entera al toque.</p></div>
+    <div class="who r-cli"><b>Cliente</b><p>Ves que ya lo están preparando.</p></div></li>
+   <li class="step rv"><div class="n" aria-hidden="true">3</div><h3>En camino</h3>
+    <div class="who r-loc"><b>Local</b><p>Marcás "listo" y se avisa a los repartidores cercanos al local.</p></div>
+    <div class="who r-rep"><b>Repartidor</b><p>Aceptás el pedido, lo retirás y salís con la dirección en pantalla.</p></div></li>
+   <li class="step rv"><div class="n" aria-hidden="true">4</div><h3>Entregado</h3>
+    <div class="who r-cli"><b>Cliente</b><p>Lo recibís en tu puerta, sin llamar ni mandar mensajes.</p></div>
+    <div class="who r-rep"><b>Repartidor</b><p>Confirmás la entrega y sumás tu ganancia.</p></div>
+    <div class="who r-loc"><b>Local</b><p>Venta cerrada y un cliente nuevo en tu lista.</p></div></li>
+  </ol>
+ </div></section>
+
+ <section class="band" id="sumate"><div class="in">
+  <h2 class="rv">Sumate desde el primer día</h2>
+  <p class="sub rv">Elegí cómo querés participar. Dejanos tus datos y te mandamos un correo para confirmarlos.</p>
+  <div class="join">
+   <article class="rv"><div class="ico"><svg aria-hidden="true"><use href="#i-user"/></svg></div><h3>Quiero pedir</h3><p>Probala antes que nadie y contanos qué le falta.</p><a class="btn p" href="#interesado" data-go="interesado">Anotarme</a></article>
+   <article class="hl rv"><div class="ico"><svg aria-hidden="true"><use href="#i-store"/></svg></div><h3>Tengo un local</h3><p>Recibí pedidos ordenados y aparecé en el celular de todo el pueblo.</p><a class="btn" href="#negocio" data-go="negocio">Sumar mi local</a></article>
+   <article class="rv"><div class="ico"><svg aria-hidden="true"><use href="#i-bike"/></svg></div><h3>Quiero repartir</h3><p>Manejá tus tiempos y ganá con cada pedido que entregás.</p><a class="btn p" href="#repartidor" data-go="repartidor">Postularme</a></article>
+  </div>
+ </div></section>
+
+ <section class="band alt" id="piloto"><div class="in">
+  <h2 class="rv">Cómo sigue</h2>
+  <p class="sub rv">Arrancamos de a poco para hacerlo bien.</p>
+  <div class="pasos">
+   <div class="paso now rv"><span class="when">Ahora</span><h3>Preinscripción</h3><p>Dejás tus datos y confirmás tu correo.</p></div>
+   <div class="paso rv"><span class="when">Enero</span><h3>Selección</h3><p>Elegimos los primeros locales y repartidores y los contactamos.</p></div>
+   <div class="paso rv"><span class="when">2.ª quincena de enero</span><h3>Piloto</h3><p>Una o dos semanas con pedidos reales.</p></div>
+   <div class="paso rv"><span class="when">Después</span><h3>Lanzamiento</h3><p>Abrimos Quadra para todo el pueblo.</p></div>
+  </div>
+  <p class="otra rv">¿Estás en otra ciudad? Anotate igual: así sabemos adónde ir después.</p>
+ </div></section>
+
+ <section class="band" id="opiniones"><div class="in rev">
+  <div class="rv">
+   <h2>¿Qué te parece Quadra?</h2>
+   <p class="sub" style="font-size:17px">Dejanos tu comentario: lo leemos todo y nos ayuda a armar la app. Los publicamos después de revisarlos.</p>
+   <form class="card" id="f-com" novalidate>
+    <div class="fields">
+     <div class="f" data-c="nombre"><label class="l req" for="c-nombre">Nombre</label><input type="text" id="c-nombre" maxlength="60" autocomplete="given-name"><span class="err" id="c-nombre-e"></span></div>
+     <div class="f"><label class="l" for="c-localidad">Ciudad</label><select id="c-localidad"><option value="">Elegí una opción</option><option>Marcos Juárez</option><option>Leones</option><option>General Roca</option><option>Otra</option></select></div>
+     <fieldset class="f full" data-c="estrellas"><legend class="l req">Tu puntaje</legend><div class="opts" id="c-stars"></div><span class="err" id="c-estrellas-e"></span></fieldset>
+     <div class="f full" data-c="texto"><label class="l req" for="c-texto">Comentario</label><textarea id="c-texto" maxlength="600" placeholder="¿Qué te gustaría que tenga Quadra?"></textarea><span class="err" id="c-texto-e"></span></div>
     </div>
-    <aside class="side card" id="side"></aside>
-   </div>
+    <div class="hp" aria-hidden="true"><label for="c-web">Web</label><input type="text" id="c-web" tabindex="-1" autocomplete="off"></div>
+    <div class="formfoot"><button class="btn p" type="submit">Enviar comentario</button><span class="hint" id="c-msg" role="status"></span></div>
+   </form>
   </div>
- </section>
-
- <section id="piloto" class="band2">
-  <div class="wrap">
-   <h2>Cómo sigue</h2>
-   <p style="max-width:62ch;color:var(--soft)">Arrancamos de a poco para hacerlo bien.</p>
-   <div class="track" aria-hidden="true"><i></i></div>
-   <div class="steps">
-    <div class="step"><span class="when">Ahora</span><h3>Preinscripción</h3><p>Dejás tus datos y confirmás tu correo.</p></div>
-    <div class="step"><span class="when">Enero</span><h3>Selección</h3><p>Elegimos un primer grupo de comercios y repartidores para probar Cuadra con pedidos reales.</p></div>
-    <div class="step"><span class="when">Después</span><h3>Lanzamiento</h3><p>Abrimos Cuadra para toda la ciudad.</p></div>
-   </div>
-   <div class="card" style="margin-top:28px"><h3>Arrancamos en</h3><div class="towns"><span>Marcos Juárez</span><span>Leones</span><span>General Roca</span></div><p class="hint" style="margin-top:12px">¿Estás en otra ciudad? Anotate igual: así sabemos dónde seguir.</p></div>
+  <div class="rv">
+   <h3 id="com-sum">Comentarios publicados</h3>
+   <div id="com-list"><div class="empty"><p style="margin:0">Todavía no hay comentarios publicados. ¡Dejá el primero!</p></div></div>
   </div>
- </section>
+ </div></section>
 
- <section id="menu">
-  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start">
-   <div>
-    <h2>Para comercios: tu carta completa, tus horarios</h2>
-    <p style="color:var(--soft)">Cada plato con foto, precio, descripción e ingredientes, y aclarado si es sin TACC, vegano, vegetariano o apto para diabéticos. Vos definís tu horario de atención.</p>
-   </div>
-   <div>
-    <h2>Para repartidores: vos elegís cuándo</h2>
-    <p style="color:var(--soft)">Te conectás en los días y horarios que te queden cómodos, en bici, moto, auto o a pie.</p>
-   </div>
-  </div>
- </section>
-
- <section id="opiniones" class="band2">
-  <div class="wrap rev" style="align-items:start">
-   <div>
-    <h2>¿Qué te parece Cuadra?</h2>
-    <p style="color:var(--soft)">Dejanos tu comentario: lo leemos todo y nos ayuda a armar la app. Los comentarios se publican después de revisarlos. Cuando abramos el registro, solo las cuentas verificadas podrán opinar sobre la app, cada comercio y cada plato que pidieron.</p>
-    <form class="card" id="f-com" novalidate>
-     <div class="fields">
-      <div class="f" data-c="nombre"><label class="l req" for="c-nombre">Nombre</label><input type="text" id="c-nombre" maxlength="60" autocomplete="given-name"><span class="err" id="c-nombre-e"></span></div>
-      <div class="f"><label class="l" for="c-localidad">Localidad</label><select id="c-localidad"><option value="">Elegí una opción</option><option>Marcos Juárez</option><option>Leones</option><option>General Roca</option><option>Otra</option></select></div>
-      <fieldset class="f full" data-c="estrellas"><legend class="l req">Tu puntaje</legend><div class="opts" id="c-stars"></div><span class="err" id="c-estrellas-e"></span></fieldset>
-      <div class="f full" data-c="texto"><label class="l req" for="c-texto">Comentario</label><textarea id="c-texto" maxlength="600" placeholder="¿Qué te gustaría que tenga Cuadra?"></textarea><span class="err" id="c-texto-e"></span></div>
-     </div>
-     <div class="hp" aria-hidden="true"><label for="c-web">Web</label><input type="text" id="c-web" tabindex="-1" autocomplete="off"></div>
-     <div class="formfoot"><button class="btn" type="submit">Enviar comentario</button><span class="hint" id="c-msg" role="status"></span></div>
-    </form>
-   </div>
-   <div>
-    <h3 id="com-sum">Comentarios publicados</h3>
-    <div id="com-list"><div class="empty"><p style="margin:0">Todavía no hay comentarios publicados. ¡Dejá el primero!</p></div></div>
-   </div>
-  </div>
- </section>
-
- <section id="preguntas">
-  <div class="wrap" style="max-width:860px">
-   <h2>Preguntas frecuentes</h2>
-   <details class="q"><summary>¿Preinscribirme me obliga a algo?</summary><p>No. Es para conocernos. Si te elegimos te contactamos y vos decidís.</p></details>
+ <section class="band alt" id="preguntas"><div class="in" style="max-width:860px">
+  <h2 class="rv">Preguntas frecuentes</h2>
+  <div class="rv" style="margin-top:20px">
+   <details class="q"><summary>¿Anotarme me obliga a algo?</summary><p>No. Es para conocernos. Si te elegimos te contactamos y vos decidís.</p></details>
    <details class="q"><summary>¿Cuándo sé si quedé seleccionado?</summary><p>Cuando termine el período de selección te escribimos al correo que dejaste para contarte cómo sigue.</p></details>
    <details class="q"><summary>¿Qué necesito para repartir?</summary><p>Ser mayor de 18, un celular con datos y tu medio de movilidad. Si vas en moto o auto, licencia y seguro al día.</p></details>
-   <details class="q"><summary>¿Qué hacen con mis datos?</summary><p>Los usamos solo para contactarte por Cuadra y medir el interés en cada ciudad. No los vendemos ni los compartimos. Podés pedir que los borremos cuando quieras escribiéndonos.</p></details>
+   <details class="q"><summary>¿Qué hacen con mis datos?</summary><p>Los usamos solo para contactarte por Quadra y medir el interés en cada ciudad. No los vendemos ni los compartimos. Podés pedir que los borremos cuando quieras escribiéndonos.</p></details>
   </div>
- </section>
+ </div></section>
 </main>
 
 <section id="panel">
@@ -417,14 +451,41 @@ td select{min-height:40px;padding:4px 8px;font-size:14px;width:auto}
  </div>
 </section>
 
-<footer>
- <div class="wrap">
-  <div><b style="font-family:Gabarito,sans-serif;font-size:20px">Cuadra</b> · delivery local · cuadra.com.ar</div>
-  <div><a href="#preguntas">Preguntas</a> · <a href="#panel">Panel</a></div>
+<footer><div class="in">
+ <span class="wm"><svg width="32" height="32" aria-hidden="true"><use href="#logo-q"/></svg><span>quadra</span></span>
+ <div class="links2">
+  <span>quadraapp.com.ar · Marcos Juárez, Córdoba</span>
+  <!-- TODO(privacidad): link a la política de privacidad (Ley 25.326) -->
+  <span>Política de privacidad (pronto)</span>
+  <!-- TODO(contacto): correo o WhatsApp visible -->
+  <span>Contacto (pronto)</span>
+  <a class="pn" href="#panel">Panel</a>
  </div>
-</footer>
+</div></footer>
 <div class="tip" id="tip"></div>
 
+<dialog class="modal" id="m-interesado" aria-labelledby="m-interesado-t">
+ <div class="mh"><span class="tag">Cliente</span><h2 id="m-interesado-t">Pedí primero</h2><p>Anotate y te avisamos cuando abra la app en tu ciudad.</p><button class="x" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="mbody"><form id="f-interesado" data-tipo="interesado" novalidate></form><p class="modenote"></p></div>
+</dialog>
+<dialog class="modal" id="m-negocio" aria-labelledby="m-negocio-t">
+ <div class="mh"><span class="tag">Local</span><h2 id="m-negocio-t">Sumá tu local</h2><p>Te ayudamos a cargar el menú y a empezar.</p><button class="x" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="mbody"><form id="f-negocio" data-tipo="negocio" novalidate></form><p class="modenote"></p></div>
+</dialog>
+<dialog class="modal" id="m-repartidor" aria-labelledby="m-repartidor-t">
+ <div class="mh"><span class="tag">Repartidor</span><h2 id="m-repartidor-t">Repartí con nosotros</h2><p>Elegí tus horarios y repartí cerca de casa.</p><button class="x" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="mbody"><form id="f-repartidor" data-tipo="repartidor" novalidate></form><p class="mnote">Si quedás seleccionado, te pedimos la documentación para activarte.</p><p class="modenote"></p></div>
+</dialog>
+<dialog class="modal" id="m-msg" aria-labelledby="m-msg-t">
+ <div class="mh"><span class="tag">Quadra</span><h2 id="m-msg-t">¡Datos confirmados!</h2><button class="x" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+ <div class="mbody"><p id="m-msg-p" style="color:var(--soft)"></p><button class="btn p" type="button" data-close style="width:100%">Cerrar</button></div>
+</dialog>
+<div class="done" id="done" hidden>
+ <svg aria-hidden="true"><use href="#logo-q-ok"/></svg>
+ <h3 id="done-t" tabindex="-1">¡Listo, ya estás anotado!</h3>
+ <p id="done-p">Te mandamos un correo para confirmar tus datos. Cuando termine el período de selección te contamos más.</p>
+ <div class="formfoot" style="justify-content:center"><button class="btn p" type="button" data-close>Cerrar</button><button class="btn o sm" id="again" type="button">Cargar otra preinscripción</button></div>
+</div>
 <script>
 {
 const CFG = Object.assign({metaNegocios:10, metaRepartidores:20}, window.CUADRA_CONFIG||{});
@@ -480,16 +541,12 @@ const FORMS = {
   {id:'hoy', label:'¿Cómo pedís hoy?', type:'checks', opts:['WhatsApp','Teléfono','Apps de delivery','Voy al local'], full:1},
   {id:'frecuencia', label:'¿Cada cuánto pedís comida?', type:'select', opts:['Varias veces por semana','Una vez por semana','Un par de veces al mes','Casi nunca']},
   {id:'aviso', label:'Avisame cuando lance', type:'radio', opts:['Sí','No'], val:'Sí'},
-  {id:'comentario', label:'¿Qué le pedirías a Cuadra?', type:'textarea', full:1},
+  {id:'comentario', label:'¿Qué le pedirías a Quadra?', type:'textarea', full:1},
  ],
-};
-const SIDE = {
- negocio:`<h3>Para comercios</h3><ul><li>Tu carta completa: foto, precio, ingredientes y opciones sin TACC, veganas, vegetarianas o para diabéticos.</li><li>Tus horarios.</li><li>Pedidos de vecinos de tu ciudad.</li></ul><p class="hint">Después de enviar te llega un correo para confirmar tus datos.</p>`,
- repartidor:`<h3>Para repartidores</h3><ul><li>Elegís tus días y horarios.</li><li>Repartís en tu ciudad, en bici, moto, auto o a pie.</li></ul><p class="hint">Después de enviar te llega un correo para confirmar tus datos.</p>`,
- interesado:`<h3>Para vecinos</h3><ul><li>Pedís a los comercios de tu ciudad.</li><li>Te avisamos cuando abramos.</li></ul><p class="hint">Contanos qué querés pedir: nos ayuda a elegir los primeros comercios.</p>`,
 };
 
 /* ---------- render forms ---------- */
+const BTN = {interesado:'Anotarme', negocio:'Sumar mi local', repartidor:'Postularme'};
 const fieldHtml = (t, f) => {
  const id = `${t}-${f.id}`, req = f.req ? ' req' : '', show = f.show ? ` data-show="${f.show[0]}" data-in="${esc(f.show[1].join('|'))}"` : '';
  const cls = `f${f.full||f.type==='checks'||f.type==='textarea'?' full':''}`;
@@ -507,9 +564,9 @@ const fieldHtml = (t, f) => {
 for (const t of Object.keys(FORMS)) {
  $('f-'+t).innerHTML = `<div class="fields">${FORMS[t].map(f=>fieldHtml(t,f)).join('')}</div>
  <div class="hp" aria-hidden="true"><label for="${t}-web">Web</label><input type="text" id="${t}-web" name="web" tabindex="-1" autocomplete="off"></div>
- <label class="consent"><input type="checkbox" id="${t}-ok" name="ok"><span>Acepto que Cuadra guarde estos datos para contactarme sobre el lanzamiento y la prueba piloto. Puedo pedir que los borren cuando quiera.</span></label>
+ <label class="consent"><input type="checkbox" id="${t}-ok" name="ok"><span>Acepto que Quadra guarde estos datos para contactarme sobre el lanzamiento y la prueba piloto. Puedo pedir que los borren cuando quiera.</span></label>
  <span class="err" id="${t}-ok-e"></span>
- <div class="formfoot"><button class="btn" type="submit">Enviar preinscripción</button><span class="err" id="${t}-send-e" role="alert"></span></div>`;
+ <div class="formfoot"><button class="btn p" type="submit">${BTN[t]}</button><span class="err" id="${t}-send-e" role="alert"></span></div>`;
 }
 
 const val = (t, f) => {
@@ -521,15 +578,34 @@ const val = (t, f) => {
 const visible = (t, f) => !f.show || f.show[1].includes(val(t, FORMS[t].find(x=>x.id===f.show[0])));
 const applyShow = t => FORMS[t].forEach(f => { if (f.show) $('f-'+t).querySelector(`[data-f="${f.id}"]`).hidden = !visible(t,f); });
 
-let current = 'negocio';
-const setTab = (t, scroll) => {
+/* ---------- modales ---------- */
+let current = 'negocio', opener = null;
+const firstField = t => $('f-'+t).querySelector('.fields input, .fields select, .fields textarea');
+const showForm = t => { $('f-'+t).hidden = false; $('done').hidden = true; applyShow(t); };
+const openModal = (t, from) => {
+ document.querySelectorAll('dialog.modal[open]').forEach(d => d.close());
  current = t;
- for (const k of Object.keys(FORMS)) { $('f-'+k).hidden = k!==t; $('t-'+k).setAttribute('aria-selected', k===t); }
- $('done').hidden = true;
- $('side').innerHTML = SIDE[t];
- applyShow(t);
- if (scroll) $('sumate').scrollIntoView();
+ const d = $('m-'+t);
+ d.querySelector('.mbody').appendChild($('done'));
+ showForm(t);
+ opener = from || null;
+ d.showModal();
+ d.querySelector('.mbody').scrollTop = 0;
+ firstField(t)?.focus();
 };
+const clearHash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+document.querySelectorAll('dialog.modal').forEach(d => {
+ let downOnBackdrop = false;
+ d.addEventListener('pointerdown', e => { downOnBackdrop = e.target === d; });
+ d.addEventListener('click', e => { if (e.target === d && downOnBackdrop) d.close(); downOnBackdrop = false; });
+ d.addEventListener('close', () => {
+  const h = location.hash.slice(1);
+  if (FORMS[h] || h==='verificado' || h==='verificacion-fallida') clearHash();
+  const o = opener; opener = null;
+  if (o && document.contains(o)) o.focus({preventScroll:true});
+ });
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-close]')) e.target.closest('dialog')?.close(); });
 
 /* ---------- storage ---------- */
 let store = null, storeReady;
@@ -571,7 +647,8 @@ storeReady = (async () => {
  return store = localStore();
 })();
 storeReady.then(s => {
- $('modenote').textContent = s.mode==='local' ? 'Modo demo: las preinscripciones se guardan solo en este navegador.' : s.mode==='claude' ? 'Vista previa: las preinscripciones se guardan en la base de esta página.' : '';
+ const note = s.mode==='local' ? 'Modo demo: las preinscripciones se guardan solo en este navegador.' : s.mode==='claude' ? 'Vista previa: las preinscripciones se guardan en la base de esta página.' : '';
+ document.querySelectorAll('.modenote').forEach(p => p.textContent = note);
 });
 
 /* ---------- validate + submit ---------- */
@@ -621,18 +698,18 @@ document.querySelectorAll('form[data-tipo]').forEach(form => {
    }
    form.reset(); applyShow(t);
    form.hidden = true; $('done').hidden = false;
-   $('done-t').textContent = '¡Listo, recibimos tus datos!';
-   $('done-p').textContent = store?.mode==='supabase' ? 'Te enviamos un correo para confirmar tu dirección. Revisá también la carpeta de spam. Cuando termine el período de selección, te escribimos para contarte cómo sigue.' : 'En la versión publicada acá se envía el correo de confirmación. Cuando termine el período de selección, le escribimos para contarle cómo sigue.';
-   $('done').scrollIntoView({block:'center'});
+   $('done-t').textContent = '¡Listo, ya estás anotado!';
+   $('done-p').textContent = store?.mode==='supabase' ? 'Te mandamos un correo para confirmar tus datos (revisá también la carpeta de spam). Cuando termine el período de selección te contamos más.' : 'En la versión publicada acá se envía el correo de confirmación. Cuando termine el período de selección, le escribimos para contarle cómo sigue.';
+   $('m-'+t).querySelector('.mbody').scrollTop = 0;
+   $('done-t').focus();
   } catch (err) {
    console.error(err);
    $(`${t}-send-e`).textContent = err?.code==='quota_exceeded' ? 'No hay más lugar para guardar registros. Avisanos por WhatsApp.' : 'No pudimos guardar tu preinscripción. Probá de nuevo en un momento.';
-  } finally { btn.disabled = false; btn.textContent = 'Enviar preinscripción'; }
+  } finally { btn.disabled = false; btn.textContent = BTN[t]; }
  });
 });
-$('again').addEventListener('click', () => setTab(current));
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
-document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setTab(a.dataset.go, true); }));
+$('again').addEventListener('click', () => { showForm(current); $('m-'+current).querySelector('.mbody').scrollTop = 0; firstField(current)?.focus(); });
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openModal(a.dataset.go, a); }));
 
 /* ---------- panel ---------- */
 let rows = [], pf = 'todos', watching = false, openId = null;
@@ -739,7 +816,7 @@ const startWatch = () => {
 };
 const openPanel = async () => {
  const s = store || await storeReady;
- if (s.needsLogin && !(await s.session())) { $('loginbox').hidden = false; $('pbody').hidden = true; setStatus('Solo para el equipo de Cuadra.'); return; }
+ if (s.needsLogin && !(await s.session())) { $('loginbox').hidden = false; $('pbody').hidden = true; setStatus('Solo para el equipo de Quadra.'); return; }
  startWatch();
 };
 $('loginf').addEventListener('submit', async e => { e.preventDefault(); $('lerr').textContent = ''; try { await store.login($('lemail').value, $('lpass').value); $('lpass').value = ''; startWatch(); } catch { $('lerr').textContent = 'Correo o contraseña incorrectos.'; } });
@@ -749,7 +826,7 @@ $('logout').addEventListener('click', async () => { await store.logout(); locati
 /* ---------- comentarios ---------- */
 $('c-stars').innerHTML = [5,4,3,2,1].map(n => `<label class="opt"><input type="radio" name="c-estrellas" id="c-st-${n}" value="${n}"><span>${'★'.repeat(n)} ${n}</span></label>`).join('');
 const stars = n => '★'.repeat(n) + '☆'.repeat(5-n);
-const comCard = (c, admin) => `<div class="com"><div class="who"><span>${esc(c.nombre)}${c.localidad?` · <span class="hint">${esc(c.localidad)}</span>`:''}</span><span class="st" aria-label="${+c.estrellas} de 5">${stars(Math.max(1,Math.min(5,+c.estrellas||0)))}</span></div><p>${esc(c.texto)}</p><div class="hint">${esc(fmtDate(c.created_at))}${admin?` · ${esc(c.estado)}`:''}</div>${admin?`<div class="act">${c.estado!=='aprobado'?`<button class="btn sm" type="button" data-com="${esc(c.id)}" data-v="aprobado">Aprobar</button>`:''}${c.estado!=='rechazado'?`<button class="btn ghost sm" type="button" data-com="${esc(c.id)}" data-v="rechazado">${c.estado==='aprobado'?'Despublicar':'Rechazar'}</button>`:''}</div>`:''}</div>`;
+const comCard = (c, admin) => `<div class="com"><div class="who2"><span>${esc(c.nombre)}${c.localidad?` · <span class="hint">${esc(c.localidad)}</span>`:''}</span><span class="st" aria-label="${+c.estrellas} de 5">${stars(Math.max(1,Math.min(5,+c.estrellas||0)))}</span></div><p>${esc(c.texto)}</p><div class="hint">${esc(fmtDate(c.created_at))}${admin?` · ${esc(c.estado)}`:''}</div>${admin?`<div class="act">${c.estado!=='aprobado'?`<button class="btn sm" type="button" data-com="${esc(c.id)}" data-v="aprobado">Aprobar</button>`:''}${c.estado!=='rechazado'?`<button class="btn ghost sm" type="button" data-com="${esc(c.id)}" data-v="rechazado">${c.estado==='aprobado'?'Despublicar':'Rechazar'}</button>`:''}</div>`:''}</div>`;
 const showPublic = list => {
  const ok = list.filter(c => c.estado==='aprobado').sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
  if (!ok.length) return;
@@ -784,18 +861,30 @@ $('pcom').addEventListener('click', async e => {
  try { await store.update('comentarios', b.dataset.com, {estado: b.dataset.v}); } catch { setStatus('No se pudo cambiar el comentario.'); b.disabled = false; }
 });
 
+
 /* ---------- routing ---------- */
 const route = () => {
  const h = location.hash.slice(1);
  const isPanel = h==='panel';
  document.body.classList.toggle('is-panel', isPanel);
- if (isPanel) { scrollTo(0,0); openPanel(); }
- else if (FORMS[h]) setTab(h, true);
- else if (h==='verificado' || h==='verificacion-fallida') { $('sumate').scrollIntoView(); $('formwrap').querySelectorAll('form').forEach(f=>f.hidden=true); $('done').hidden=false; $('again').hidden=false; $('done-t').textContent = h==='verificado' ? '¡Correo confirmado!' : 'El enlace no es válido o ya se usó'; $('done-p').textContent = h==='verificado' ? 'Gracias. Cuando termine el período de selección, te escribimos para contarte cómo sigue.' : 'Si ya confirmaste tu correo, no tenés que hacer nada más.'; }
+ if (isPanel) { document.querySelectorAll('dialog.modal[open]').forEach(d => d.close()); scrollTo(0,0); openPanel(); }
+ else if (FORMS[h]) { $('sumate').scrollIntoView({behavior:'instant'}); openModal(h); }
+ else if (h==='verificado' || h==='verificacion-fallida') {
+  $('m-msg-t').textContent = h==='verificado' ? '¡Datos confirmados!' : 'El enlace no es válido o ya se usó';
+  $('m-msg-p').textContent = h==='verificado' ? 'Gracias. Cuando termine el período de selección, te escribimos para contarte cómo sigue.' : 'Si ya confirmaste tu correo, no tenés que hacer nada más.';
+  if (!$('m-msg').open) $('m-msg').showModal();
+ }
 };
 addEventListener('hashchange', route);
-setTab('negocio');
+Object.keys(FORMS).forEach(applyShow);
 route();
+
+/* ---------- aparición al hacer scroll ---------- */
+const rvs = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window) {
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+ rvs.forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+} else rvs.forEach(el => el.classList.add('vis'));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

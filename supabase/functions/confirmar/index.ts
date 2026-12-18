@@ -1,12 +1,12 @@
-// Cuadra · correo de confirmación de preinscripción
+// Quadra · correo de confirmación de preinscripción
 // POST  (Database Webhook de INSERT en preinscripciones, con header x-webhook-secret) → envía el correo
 // GET   ?t=<token>  (link del correo) → marca el correo como verificado y vuelve a la landing
 // Variables (supabase secrets set ...): RESEND_API_KEY, WEBHOOK_SECRET, SITE_URL, MAIL_FROM
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const SITE = Deno.env.get("SITE_URL") ?? "https://cuadra.com.ar";
-const FROM = Deno.env.get("MAIL_FROM") ?? "Cuadra <hola@cuadra.com.ar>";
+const SITE = Deno.env.get("SITE_URL") ?? "https://quadraapp.com.ar";
+const FROM = Deno.env.get("MAIL_FROM") ?? "Quadra <hola@quadraapp.com.ar>";
 const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/confirmar`;
 const esc = (s: string) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -14,9 +14,9 @@ const UUID = /^[0-9a-f-]{36}$/i;
 function mail(nombre: string, link: string) {
   return `<!doctype html><html><body style="margin:0;background:#FFF4E2;font-family:Arial,sans-serif;color:#1D1022">
   <div style="max-width:520px;margin:0 auto;padding:32px 24px">
-    <div style="font-size:26px;font-weight:800;color:#3A1846">Cuadra</div>
+    <div style="font-size:26px;font-weight:800;color:#3A1846">quadra</div>
     <h1 style="font-size:24px;margin:24px 0 8px">¡Hola, ${esc(nombre.split(" ")[0])}! Recibimos tus datos.</h1>
-    <p style="font-size:16px;line-height:1.5">Gracias por preinscribirte en Cuadra. Confirmá tu correo con este botón:</p>
+    <p style="font-size:16px;line-height:1.5">Gracias por preinscribirte en Quadra. Confirmá tu correo con este botón:</p>
     <p style="margin:24px 0"><a href="${link}" style="background:#F4B42A;color:#1D1022;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;display:inline-block">Confirmar mi correo</a></p>
     <p style="font-size:16px;line-height:1.5">Cuando termine el período de selección te vamos a escribir para contarte cómo sigue.</p>
     <p style="font-size:13px;color:#5B4766;margin-top:32px">Si no fuiste vos, ignorá este correo y no guardaremos tu dirección como confirmada.</p>
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [record.email], subject: "Recibimos tu preinscripción en Cuadra", html: mail(record.nombre, link) }),
+    body: JSON.stringify({ from: FROM, to: [record.email], subject: "Recibimos tu preinscripción en Quadra", html: mail(record.nombre, link) }),
   });
   if (!r.ok) return new Response(await r.text(), { status: 502 });
   await sb.from("preinscripciones").update({ correo_enviado_at: new Date().toISOString() }).eq("id", record.id);
