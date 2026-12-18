@@ -1,0 +1,28 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Supabase CLI
+supabase/.temp/
+landing/supabase/.temp/
+landing/supabase/.branches/
+
+# Node / Next.js (para la app futura)
+node_modules/
+.next/
+out/
+.vercel/
+.netlify/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json

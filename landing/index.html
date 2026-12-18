@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadra · Preinscripción</title>
+<meta name="claude:search" content="Landing de preinscripción para una app de delivery local: comercios, repartidores y vecinos dejan sus datos en formularios por pestañas. Incluye un panel privado con totales, metas de la prueba piloto, gráficos de registros por día, localidad, vehículo y disponibilidad, y una tabla para marcar seleccionados. Estilo berenjena, mostaza y crema, similar a una página de lanzamiento o lista de espera.">
+<meta name="description" content="Cuadra, delivery de tu ciudad. Preinscribí tu comercio, sumate como repartidor o dejá tus datos para enterarte del lanzamiento.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3A1846">
+<meta property="og:title" content="Cuadra · Preinscripción">
+<meta property="og:description" content="Delivery de tu ciudad. Preinscribí tu comercio, sumate como repartidor o enterate del lanzamiento.">
+<meta property="og:image" content="https://cuadra.com.ar/logo-berenjena.png">
+<meta property="og:url" content="https://cuadra.com.ar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#FFF4E2,#1D1022);--bg2:light-dark(#FBE7C6,#2A1733);--card:light-dark(#FFFFFF,#2F1A3A);
+ --ink:light-dark(#1D1022,#FFF4E2);--soft:light-dark(#5B4766,#CDBBD6);--line:light-dark(#E8D6BC,#4A2F57);
+ --plum:light-dark(#3A1846,#26102F);--plumtxt:#FFF4E2;--mus:#F4B42A;--musink:#1D1022;--err:light-dark(#B3261E,#FF8A80);--ok:light-dark(#2E6B3A,#8BD49A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800}h2{font-size:clamp(28px,4vw,40px);font-weight:800}h3{font-size:20px;font-weight:700}
+a{color:inherit}p{margin:0 0 1em}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--mus);color:var(--musink);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* header */
+header{background:var(--plum);color:var(--plumtxt);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px Gabarito,sans-serif;text-decoration:none;color:var(--plumtxt)}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:#ffffff1f}
+@media(max-width:760px){nav .hide-m{display:none}}
+
+/* hero */
+.hero{background:var(--plum);color:var(--plumtxt);padding:32px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p.lead{font-size:19px;max-width:34ch;color:#F2E3EE}
+.hero .txt{padding-bottom:48px}
+.pill{display:inline-block;background:var(--mus);color:var(--musink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.choice{display:block;text-decoration:none;background:#ffffff14;border:2px solid #ffffff2e;border-radius:18px;padding:14px;color:var(--plumtxt);transition:.15s}
+.choice:hover{border-color:var(--mus);background:#ffffff22}
+.choice b{display:block;font:700 18px Gabarito,sans-serif}.choice span{font-size:14px;color:#E6D3E2}
+.hero svg.ill{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}.hero svg.ill{max-height:300px}}
+@media(max-width:520px){.choices{grid-template-columns:minmax(0,1fr)}}
+
+section{padding:64px 0}
+.band2{background:var(--bg2)}
+
+/* forms */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.tab{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:var(--plum);color:var(--plumtxt);border-color:var(--plum)}
+:root[data-theme=dark] .tab[aria-selected=true]{border-color:var(--mus)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab[aria-selected=true]{border-color:var(--mus)}}
+.formgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;margin-top:24px;align-items:start}
+@media(max-width:900px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+form.card,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+label.l,legend.l{font-weight:600;font-size:15px;padding:0}
+.req::after{content:" *";color:var(--err)}
+.hint{font-size:13px;color:var(--soft)}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=password],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--mus);outline:none}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer}
+.opt input:checked+span{background:var(--mus);border-color:var(--mus);color:var(--musink);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid var(--mus);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0 6px;font-size:14px;color:var(--soft)}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--plum)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:var(--err);font-size:14px;font-weight:600;min-height:1.2em}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--err)}
+.f.bad .opt span{border-color:var(--err)}
+.formfoot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+.done{text-align:center;padding:24px 8px}
+.done svg{width:72px;height:72px}
+.side h3{margin-top:0}
+.side ul{padding-left:20px;margin:0 0 1em}.side li{margin-bottom:6px}
+.modenote{font-size:13px;color:var(--soft);margin-top:10px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.step .when{font:800 15px Gabarito,sans-serif;color:var(--plum);background:var(--mus);display:inline-block;padding:4px 10px;border-radius:8px;color:var(--musink);margin-bottom:10px}
+.track{height:10px;border-radius:99px;background:var(--line);margin-top:28px;overflow:hidden}
+.track i{display:block;height:100%;width:34%;background:var(--mus)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(40px,6vw,64px)/1 Gabarito,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.towns span{background:var(--plum);color:var(--plumtxt);padding:8px 14px;border-radius:999px;font-weight:600}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.rev{grid-template-columns:minmax(0,1fr)}}
+.stars{display:flex;gap:6px}.stars svg{width:40px;height:40px}
+.empty{border:2px dashed var(--line);border-radius:20px;padding:24px;color:var(--soft)}
+.com{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.com .who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.com .st{color:#B9820F;letter-spacing:2px}:root[data-theme=dark] .com .st{color:var(--mus)}
+.com p{margin:6px 0 0;overflow-wrap:anywhere}
+.com .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+details.q{border-bottom:1px solid var(--line);padding:14px 0}
+details.q summary{font-weight:700;cursor:pointer;font-size:17px;min-height:32px}
+details.q p{margin:10px 0 0;color:var(--soft)}
+
+footer{background:var(--plum);color:var(--plumtxt);padding:36px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--plumtxt)}
+
+/* panel */
+#panel{display:none;padding:32px 0 64px}
+body.is-panel #panel{display:block}
+body.is-panel main{display:none}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.kpi .n{font:800 44px/1 Gabarito,sans-serif}
+.kpi .s{font-size:14px;color:var(--soft);margin-top:6px}
+.meter{height:8px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--mus);border-radius:99px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.charts .wide{grid-column:1/-1}
+@media(max-width:860px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart h3{font-size:18px;margin-bottom:4px}.chart .sub{font-size:13px;color:var(--soft);margin-bottom:14px}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb .bar{height:18px;background:transparent;position:relative}
+.hb .bar i{display:block;height:100%;background:var(--plumbar,#3A1846);border-radius:0 4px 4px 0;min-width:2px}
+:root{--plumbar:light-dark(#3A1846,#F4B42A)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:1px solid var(--line);position:relative}
+.cols div{flex:1;display:flex;align-items:flex-end;height:100%;cursor:default}
+.cols div i{display:block;width:100%;background:var(--plumbar);border-radius:4px 4px 0 0;min-height:0}
+.cols div:hover i{background:var(--mus)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;z-index:50;display:none;white-space:nowrap}
+.heat{display:grid;grid-template-columns:70px repeat(7,minmax(0,1fr));gap:3px;font-size:13px}
+.heat .c{height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.heat .h{color:var(--soft);display:flex;align-items:center;justify-content:center}
+.heat .r{color:var(--soft);display:flex;align-items:center}
+.nodata{color:var(--soft);font-size:15px;padding:20px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--bg2)}
+td select{min-height:40px;padding:4px 8px;font-size:14px;width:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--bg2)}
+.tag.sel{background:var(--mus);color:var(--musink)}
+.detail{background:var(--bg2);border-radius:12px;padding:14px;margin:4px 0 8px}
+.detail dl{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:6px 12px;margin:0 0 12px;font-size:14px}
+.detail dt{color:var(--soft)}.detail dd{margin:0;overflow-wrap:anywhere}
+.login{max-width:420px;margin:40px auto}
+.status{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Cuadra, inicio">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#F4B42A"/><rect x="9" y="9" width="17" height="17" rx="5" fill="none" stroke="#3A1846" stroke-width="3.2"/><circle cx="29" cy="29" r="6.5" fill="#FFF4E2"/></svg>
+   Cuadra
+  </a>
+  <nav aria-label="Secciones">
+   <a href="#sumate">Preinscribirme</a>
+   <a class="hide-m" href="#piloto">Prueba piloto</a>
+   <a class="hide-m" href="#opiniones">Comentarios</a>
+   <a class="hide-m" href="#preguntas">Preguntas</a>
+  </nav>
+ </div>
+</header>
+
+<main id="inicio">
+ <div class="hero">
+  <div class="wrap">
+   <div class="txt">
+    <span class="pill">Preinscripción abierta</span>
+    <h1>El delivery de tu ciudad, hecho con los de tu cuadra</h1>
+    <p class="lead">Estamos armando Cuadra en Marcos Juárez, Leones y General Roca. Anotate ahora y sé de los primeros comercios y repartidores en probarla.</p>
+    <div class="choices">
+     <a class="choice" href="#negocio" data-go="negocio"><b>Tengo un comercio</b><span>Quiero vender por Cuadra</span></a>
+     <a class="choice" href="#repartidor" data-go="repartidor"><b>Quiero repartir</b><span>Trabajar en mis horarios</span></a>
+     <a class="choice" href="#interesado" data-go="interesado"><b>Quiero pedir</b><span>Avisame cuando lance</span></a>
+    </div>
+   </div>
+   <svg class="ill" viewBox="0 0 560 400" role="img" aria-label="Ilustración de una cuadra con comercios y un repartidor en moto">
+    <rect x="0" y="0" width="560" height="400" fill="none"/>
+    <circle cx="440" cy="80" r="40" fill="#F4B42A" opacity=".9"/>
+    <!-- edificios -->
+    <g>
+     <rect x="20" y="150" width="130" height="190" rx="6" fill="#5A2B6B"/>
+     <rect x="20" y="138" width="130" height="22" rx="6" fill="#F4B42A"/>
+     <text x="85" y="154" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="14" fill="#1D1022">PIZZERÍA</text>
+     <rect x="40" y="250" width="50" height="90" rx="4" fill="#1D1022"/>
+     <rect x="100" y="250" width="34" height="40" rx="4" fill="#FFF4E2" opacity=".85"/>
+     <rect x="38" y="180" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".55"/><rect x="100" y="180" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".55"/>
+     <path d="M20 232h130l-12 16H32z" fill="#F4B42A"/>
+    </g>
+    <g>
+     <rect x="160" y="110" width="150" height="230" rx="6" fill="#4A1F59"/>
+     <rect x="160" y="226" width="150" height="22" rx="0" fill="#FFF4E2"/>
+     <text x="235" y="242" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="14" fill="#3A1846">ROTISERÍA</text>
+     <rect x="180" y="130" width="30" height="34" rx="4" fill="#F4B42A" opacity=".8"/><rect x="220" y="130" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="260" y="130" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/>
+     <rect x="180" y="176" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="220" y="176" width="30" height="34" rx="4" fill="#F4B42A" opacity=".8"/><rect x="260" y="176" width="30" height="34" rx="4" fill="#FFF4E2" opacity=".45"/>
+     <rect x="180" y="262" width="110" height="50" rx="4" fill="#FFF4E2" opacity=".85"/>
+     <rect x="215" y="300" width="40" height="40" fill="#1D1022"/>
+    </g>
+    <g>
+     <rect x="320" y="170" width="120" height="170" rx="6" fill="#5A2B6B"/>
+     <path d="M320 232h120v18H320z" fill="#F4B42A"/>
+     <text x="380" y="246" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="13" fill="#1D1022">HELADERÍA</text>
+     <rect x="336" y="190" width="40" height="30" rx="4" fill="#FFF4E2" opacity=".5"/><rect x="386" y="190" width="40" height="30" rx="4" fill="#FFF4E2" opacity=".5"/>
+     <rect x="340" y="262" width="80" height="78" rx="4" fill="#1D1022"/>
+     <rect x="450" y="200" width="96" height="140" rx="6" fill="#4A1F59"/>
+     <rect x="462" y="216" width="30" height="30" rx="4" fill="#FFF4E2" opacity=".45"/><rect x="504" y="216" width="30" height="30" rx="4" fill="#F4B42A" opacity=".8"/>
+     <rect x="470" y="276" width="56" height="64" rx="4" fill="#FFF4E2" opacity=".8"/>
+    </g>
+    <!-- vereda y calle -->
+    <rect x="0" y="340" width="560" height="14" fill="#F4B42A"/>
+    <rect x="0" y="354" width="560" height="46" fill="#1D1022"/>
+    <g stroke="#FFF4E2" stroke-width="4" stroke-dasharray="26 22" opacity=".6"><path d="M0 378h560"/></g>
+    <!-- recorrido -->
+    <path d="M85 232 C 140 90, 330 60, 470 180" fill="none" stroke="#F4B42A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="85" cy="232" r="7" fill="#F4B42A"/><circle cx="498" cy="196" r="7" fill="#F4B42A"/>
+    <!-- moto -->
+    <g transform="translate(250 300)">
+     <circle cx="20" cy="56" r="16" fill="#1D1022" stroke="#FFF4E2" stroke-width="5"/>
+     <circle cx="104" cy="56" r="16" fill="#1D1022" stroke="#FFF4E2" stroke-width="5"/>
+     <path d="M20 56 L50 30 H92 L104 56" fill="none" stroke="#F4B42A" stroke-width="8" stroke-linejoin="round"/>
+     <path d="M40 34 h44 a10 10 0 0 1 10 10 v4 H34z" fill="#F4B42A"/>
+     <rect x="6" y="0" width="40" height="34" rx="6" fill="#F4B42A" stroke="#1D1022" stroke-width="3"/>
+     <path d="M14 13h24M26 4v26" stroke="#3A1846" stroke-width="3"/>
+     <circle cx="78" cy="-6" r="13" fill="#FFF4E2"/>
+     <path d="M66 -10 a12 12 0 0 1 24 0 z" fill="#F4B42A"/>
+     <path d="M74 8 L62 32 H90 L86 8z" fill="#FFF4E2"/>
+     <path d="M86 14 L100 26" stroke="#FFF4E2" stroke-width="6" stroke-linecap="round"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+
+ <section id="sumate">
+  <div class="wrap">
+   <h2>Preinscribite en dos minutos</h2>
+   <p style="max-width:60ch;color:var(--soft)">Elegí qué te trae a Cuadra. Te va a llegar un correo para confirmar tus datos. Cuando termine el período de selección, te escribimos para contarte cómo sigue.</p>
+   <div class="tabs" role="tablist" aria-label="Tipo de preinscripción">
+    <button class="tab" role="tab" id="t-negocio" aria-controls="formwrap" data-t="negocio">Comercio</button>
+    <button class="tab" role="tab" id="t-repartidor" aria-controls="formwrap" data-t="repartidor">Repartidor</button>
+    <button class="tab" role="tab" id="t-interesado" aria-controls="formwrap" data-t="interesado">Vecino</button>
+   </div>
+   <div class="formgrid">
+    <div id="formwrap" role="tabpanel">
+     <form class="card" id="f-negocio" data-tipo="negocio" novalidate></form>
+     <form class="card" id="f-repartidor" data-tipo="repartidor" novalidate hidden></form>
+     <form class="card" id="f-interesado" data-tipo="interesado" novalidate hidden></form>
+     <div class="card done" id="done" hidden>
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#F4B42A"/><path d="M22 37l10 10 18-22" fill="none" stroke="#1D1022" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 id="done-t">¡Listo, ya estás anotado!</h3>
+      <p id="done-p">Te vamos a escribir por WhatsApp en los próximos días.</p>
+      <button class="btn ghost sm" id="again" type="button">Cargar otra preinscripción</button>
+     </div>
+     <p class="modenote" id="modenote"></p>
+    </div>
+    <aside class="side card" id="side"></aside>
+   </div>
+  </div>
+ </section>
+
+ <section id="piloto" class="band2">
+  <div class="wrap">
+   <h2>Cómo sigue</h2>
+   <p style="max-width:62ch;color:var(--soft)">Arrancamos de a poco para hacerlo bien.</p>
+   <div class="track" aria-hidden="true"><i></i></div>
+   <div class="steps">
+    <div class="step"><span class="when">Ahora</span><h3>Preinscripción</h3><p>Dejás tus datos y confirmás tu correo.</p></div>
+    <div class="step"><span class="when">Enero</span><h3>Selección</h3><p>Elegimos un primer grupo de comercios y repartidores para probar Cuadra con pedidos reales.</p></div>
+    <div class="step"><span class="when">Después</span><h3>Lanzamiento</h3><p>Abrimos Cuadra para toda la ciudad.</p></div>
+   </div>
+   <div class="card" style="margin-top:28px"><h3>Arrancamos en</h3><div class="towns"><span>Marcos Juárez</span><span>Leones</span><span>General Roca</span></div><p class="hint" style="margin-top:12px">¿Estás en otra ciudad? Anotate igual: así sabemos dónde seguir.</p></div>
+  </div>
+ </section>
+
+ <section id="menu">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:start">
+   <div>
+    <h2>Para comercios: tu carta completa, tus horarios</h2>
+    <p style="color:var(--soft)">Cada plato con foto, precio, descripción e ingredientes, y aclarado si es sin TACC, vegano, vegetariano o apto para diabéticos. Vos definís tu horario de atención.</p>
+   </div>
+   <div>
+    <h2>Para repartidores: vos elegís cuándo</h2>
+    <p style="color:var(--soft)">Te conectás en los días y horarios que te queden cómodos, en bici, moto, auto o a pie.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="opiniones" class="band2">
+  <div class="wrap rev" style="align-items:start">
+   <div>
+    <h2>¿Qué te parece Cuadra?</h2>
+    <p style="color:var(--soft)">Dejanos tu comentario: lo leemos todo y nos ayuda a armar la app. Los comentarios se publican después de revisarlos. Cuando abramos el registro, solo las cuentas verificadas podrán opinar sobre la app, cada comercio y cada plato que pidieron.</p>
+    <form class="card" id="f-com" novalidate>
+     <div class="fields">
+      <div class="f" data-c="nombre"><label class="l req" for="c-nombre">Nombre</label><input type="text" id="c-nombre" maxlength="60" autocomplete="given-name"><span class="err" id="c-nombre-e"></span></div>
+      <div class="f"><label class="l" for="c-localidad">Localidad</label><select id="c-localidad"><option value="">Elegí una opción</option><option>Marcos Juárez</option><option>Leones</option><option>General Roca</option><option>Otra</option></select></div>
+      <fieldset class="f full" data-c="estrellas"><legend class="l req">Tu puntaje</legend><div class="opts" id="c-stars"></div><span class="err" id="c-estrellas-e"></span></fieldset>
+      <div class="f full" data-c="texto"><label class="l req" for="c-texto">Comentario</label><textarea id="c-texto" maxlength="600" placeholder="¿Qué te gustaría que tenga Cuadra?"></textarea><span class="err" id="c-texto-e"></span></div>
+     </div>
+     <div class="hp" aria-hidden="true"><label for="c-web">Web</label><input type="text" id="c-web" tabindex="-1" autocomplete="off"></div>
+     <div class="formfoot"><button class="btn" type="submit">Enviar comentario</button><span class="hint" id="c-msg" role="status"></span></div>
+    </form>
+   </div>
+   <div>
+    <h3 id="com-sum">Comentarios publicados</h3>
+    <div id="com-list"><div class="empty"><p style="margin:0">Todavía no hay comentarios publicados. ¡Dejá el primero!</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="preguntas">
+  <div class="wrap" style="max-width:860px">
+   <h2>Preguntas frecuentes</h2>
+   <details class="q"><summary>¿Preinscribirme me obliga a algo?</summary><p>No. Es para conocernos. Si te elegimos te contactamos y vos decidís.</p></details>
+   <details class="q"><summary>¿Cuándo sé si quedé seleccionado?</summary><p>Cuando termine el período de selección te escribimos al correo que dejaste para contarte cómo sigue.</p></details>
+   <details class="q"><summary>¿Qué necesito para repartir?</summary><p>Ser mayor de 18, un celular con datos y tu medio de movilidad. Si vas en moto o auto, licencia y seguro al día.</p></details>
+   <details class="q"><summary>¿Qué hacen con mis datos?</summary><p>Los usamos solo para contactarte por Cuadra y medir el interés en cada ciudad. No los vendemos ni los compartimos. Podés pedir que los borremos cuando quieras escribiéndonos.</p></details>
+  </div>
+ </section>
+</main>
+
+<section id="panel">
+ <div class="wrap">
+  <div class="ptop">
+   <div>
+    <h1 style="font-size:clamp(30px,4vw,44px)">Panel de preinscripciones</h1>
+    <div class="status" id="pstatus">Cargando…</div>
+   </div>
+   <div class="filters">
+    <a class="btn ghost sm" href="#inicio">Ver la landing</a>
+    <button class="btn ghost sm" id="logout" type="button" hidden>Salir</button>
+   </div>
+  </div>
+  <div id="loginbox" hidden>
+   <form class="card login" id="loginf">
+    <h3>Ingresar al panel</h3>
+    <div class="f"><label class="l" for="lemail">Correo</label><input type="email" id="lemail" autocomplete="username" required></div>
+    <div class="f" style="margin-top:12px"><label class="l" for="lpass">Contraseña</label><input type="password" id="lpass" autocomplete="current-password" required></div>
+    <p class="err" id="lerr"></p>
+    <button class="btn" type="submit">Ingresar</button>
+   </form>
+  </div>
+  <div id="pbody" hidden>
+   <div class="filters" style="margin-bottom:16px" role="group" aria-label="Filtro por tipo">
+    <span class="hint">Mostrar</span>
+    <div class="opts" id="pfilter" style="margin:0"></div>
+    <select id="ploc" aria-label="Filtrar por localidad" style="width:auto"></select>
+    <select id="prange" aria-label="Período" style="width:auto">
+     <option value="0">Todo el período</option><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option>
+    </select>
+   </div>
+   <div class="kpis" id="kpis"></div>
+   <div class="charts">
+    <div class="card chart wide"><h3>Preinscripciones por día</h3><div class="sub" id="c-days-sub"></div><div id="c-days"></div></div>
+    <div class="card chart"><h3>Por localidad</h3><div class="sub">Cantidad de preinscriptos</div><div id="c-loc"></div></div>
+    <div class="card chart"><h3>Comercios por rubro</h3><div class="sub">Solo comercios</div><div id="c-rubro"></div></div>
+    <div class="card chart"><h3>Repartidores por vehículo</h3><div class="sub">Solo repartidores</div><div id="c-veh"></div></div>
+    <div class="card chart"><h3>Opciones especiales que ofrecen los comercios</h3><div class="sub">Sin TACC, vegano, vegetariano, diabéticos</div><div id="c-dieta"></div></div>
+    <div class="card chart wide"><h3>Cuándo pueden repartir</h3><div class="sub">Repartidores disponibles por día y franja horaria</div><div id="c-heat"></div></div>
+    <div class="card chart"><h3>Qué quieren pedir los vecinos</h3><div class="sub">Solo vecinos</div><div id="c-antojo"></div></div>
+    <div class="card chart"><h3>Interés en la prueba piloto</h3><div class="sub">Comercios y repartidores</div><div id="c-piloto"></div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3 style="margin:0 0 4px">Comentarios de la landing</h3><div class="hint" id="pcom-sub" style="margin-bottom:12px">Aprobá los que quieras publicar.</div><div id="pcom"></div></div>
+   <div class="card" style="margin-top:14px">
+    <div class="ptop" style="margin-bottom:8px">
+     <div><h3 style="margin:0">Registros</h3><div class="hint">Tocá una fila para ver el detalle y anotar. Marcá "Seleccionado" para armar la lista del piloto.</div></div>
+     <div class="filters">
+      <input type="text" id="psearch" placeholder="Buscar nombre, teléfono…" aria-label="Buscar" style="width:220px">
+      <select id="pestado" aria-label="Filtrar por estado" style="width:auto"><option value="">Todos los estados</option></select>
+      <button class="btn ghost sm" id="copycsv" type="button">Copiar CSV</button>
+      <button class="btn ghost sm" id="dlcsv" type="button">Descargar CSV</button>
+     </div>
+    </div>
+    <div class="scroll"><table class="stack" id="ptable"><thead><tr><th>Fecha</th><th>Tipo</th><th>Nombre</th><th>Localidad</th><th>Contacto</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <p class="nodata" id="ptempty" hidden>Todavía no hay preinscripciones con este filtro.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b style="font-family:Gabarito,sans-serif;font-size:20px">Cuadra</b> · delivery local · cuadra.com.ar</div>
+  <div><a href="#preguntas">Preguntas</a> · <a href="#panel">Panel</a></div>
+ </div>
+</footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const CFG = Object.assign({metaNegocios:10, metaRepartidores:20}, window.CUADRA_CONFIG||{});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIAS = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const LOCS = ['Marcos Juárez','Leones','General Roca','Otra'];
+const PILOTO = ['Sí, quiero','Quizás','Más adelante'];
+const ESTADOS = [['nuevo','Nuevo'],['contactado','Contactado'],['seleccionado','Seleccionado'],['descartado','Descartado']];
+const TIPOS = {negocio:'Comercio', repartidor:'Repartidor', interesado:'Vecino'};
+
+const common = t => [
+ {id:'nombre', label: t==='negocio' ? 'Tu nombre y apellido' : 'Nombre y apellido', type:'text', req:1, ac:'name'},
+ {id:'telefono', label:'WhatsApp', type:'tel', req: t!=='interesado', ph:'3472 15 123456', ac:'tel'},
+ {id:'email', label:'Correo', type:'email', req:1, ac:'email', hint:'Te enviamos un correo para confirmar tus datos'},
+ {id:'localidad', label:'Localidad', type:'select', opts:LOCS, req:1},
+ {id:'localidad_otra', label:'¿Cuál?', type:'text', req:1, show:['localidad',['Otra']]},
+];
+const FORMS = {
+ negocio: [
+  {id:'comercio', label:'Nombre del comercio', type:'text', req:1, ac:'organization'},
+  {id:'rubro', label:'Rubro', type:'select', req:1, opts:['Rotisería / comida casera','Pizzería','Hamburguesería / comida rápida','Parrilla','Empanadas','Sushi / oriental','Heladería','Panadería / confitería','Cafetería','Comida saludable / vegana','Almacén / kiosco','Verdulería','Farmacia','Otro']},
+  ...common('negocio'),
+  {id:'direccion', label:'Dirección del local', type:'text', req:1, ac:'street-address'},
+  {id:'rol', label:'Tu rol', type:'radio', opts:['Dueño/a','Encargado/a','Empleado/a']},
+  {id:'dias', label:'Días que abrís', type:'checks', opts:DIAS, full:1},
+  {id:'horario', label:'Horario habitual', type:'text', ph:'11:30 a 15 y 19:30 a 00', full:1},
+  {id:'propios', label:'¿Tenés repartidores propios?', type:'radio', req:1, opts:['Sí','No','A veces'], full:1},
+  {id:'propios_cant', label:'¿Cuántos?', type:'number', min:1, max:50, show:['propios',['Sí','A veces']]},
+  {id:'dieta', label:'¿Tenés platos para alguna de estas necesidades?', type:'checks', opts:['Sin TACC','Vegano','Vegetariano','Apto diabéticos','Ninguna por ahora'], full:1},
+  {id:'canales', label:'¿Cómo vendés hoy?', type:'checks', opts:['WhatsApp','Teléfono','Apps de delivery','Instagram','Solo en el local'], full:1},
+  {id:'piloto', label:'¿Te interesa la prueba piloto de enero?', type:'radio', req:1, opts:PILOTO, full:1},
+  {id:'redes', label:'Instagram o web', type:'text', ph:'@tucomercio', full:1},
+  {id:'comentario', label:'¿Algo más que quieras contarnos?', type:'textarea', full:1},
+ ],
+ repartidor: [
+  ...common('repartidor'),
+  {id:'edad', label:'Edad', type:'number', req:1, min:18, max:80, hint:'Tenés que ser mayor de 18'},
+  {id:'vehiculo', label:'¿En qué repartirías?', type:'radio', req:1, opts:['Bici','Moto','Auto','A pie'], full:1},
+  {id:'papeles', label:'Licencia y seguro', type:'radio', req:1, opts:['Licencia y seguro al día','Tengo licencia, me falta el seguro','No tengo licencia'], full:1, show:['vehiculo',['Moto','Auto']]},
+  {id:'dias', label:'Días disponibles', type:'checks', req:1, opts:DIAS, full:1},
+  {id:'franjas', label:'Franjas horarias', type:'checks', req:1, opts:['Mañana (8 a 12)','Mediodía (12 a 15)','Tarde (15 a 20)','Noche (20 a 00)','Trasnoche (00 a 3)'], full:1},
+  {id:'horas', label:'Horas por semana', type:'select', opts:['Hasta 10','10 a 20','20 a 40','Más de 40']},
+  {id:'experiencia', label:'¿Repartiste antes?', type:'radio', opts:['Sí, en apps','Sí, para un comercio','No']},
+  {id:'celular', label:'¿Tenés celular con datos?', type:'radio', req:1, opts:['Sí','No']},
+  {id:'piloto', label:'¿Te interesa la prueba piloto de enero?', type:'radio', req:1, opts:PILOTO, full:1},
+  {id:'comentario', label:'¿Algo más que quieras contarnos?', type:'textarea', full:1},
+ ],
+ interesado: [
+  ...common('interesado'),
+  {id:'perfil', label:'¿Qué te trae?', type:'radio', req:1, opts:['Quiero pedir','Quiero colaborar o invertir','Otro'], full:1},
+  {id:'antojos', label:'¿Qué te gustaría pedir?', type:'checks', opts:['Pizza','Hamburguesas','Empanadas','Sushi','Helado','Parrilla','Comida casera','Saludable / vegana','Sin TACC','Farmacia','Almacén'], full:1},
+  {id:'hoy', label:'¿Cómo pedís hoy?', type:'checks', opts:['WhatsApp','Teléfono','Apps de delivery','Voy al local'], full:1},
+  {id:'frecuencia', label:'¿Cada cuánto pedís comida?', type:'select', opts:['Varias veces por semana','Una vez por semana','Un par de veces al mes','Casi nunca']},
+  {id:'aviso', label:'Avisame cuando lance', type:'radio', opts:['Sí','No'], val:'Sí'},
+  {id:'comentario', label:'¿Qué le pedirías a Cuadra?', type:'textarea', full:1},
+ ],
+};
+const SIDE = {
+ negocio:`<h3>Para comercios</h3><ul><li>Tu carta completa: foto, precio, ingredientes y opciones sin TACC, veganas, vegetarianas o para diabéticos.</li><li>Tus horarios.</li><li>Pedidos de vecinos de tu ciudad.</li></ul><p class="hint">Después de enviar te llega un correo para confirmar tus datos.</p>`,
+ repartidor:`<h3>Para repartidores</h3><ul><li>Elegís tus días y horarios.</li><li>Repartís en tu ciudad, en bici, moto, auto o a pie.</li></ul><p class="hint">Después de enviar te llega un correo para confirmar tus datos.</p>`,
+ interesado:`<h3>Para vecinos</h3><ul><li>Pedís a los comercios de tu ciudad.</li><li>Te avisamos cuando abramos.</li></ul><p class="hint">Contanos qué querés pedir: nos ayuda a elegir los primeros comercios.</p>`,
+};
+
+/* ---------- render forms ---------- */
+const fieldHtml = (t, f) => {
+ const id = `${t}-${f.id}`, req = f.req ? ' req' : '', show = f.show ? ` data-show="${f.show[0]}" data-in="${esc(f.show[1].join('|'))}"` : '';
+ const cls = `f${f.full||f.type==='checks'||f.type==='textarea'?' full':''}`;
+ const hint = f.hint ? `<span class="hint">${esc(f.hint)}</span>` : '';
+ if (f.type==='radio' || f.type==='checks') {
+  const it = f.type==='radio' ? 'radio' : 'checkbox';
+  return `<fieldset class="${cls}" data-f="${f.id}"${show}><legend class="l${req}">${esc(f.label)}</legend>${hint}<div class="opts">${f.opts.map((o,i)=>`<label class="opt"><input type="${it}" id="${id}-${i}" name="${id}" value="${esc(o)}"${f.val===o?' checked':''}><span>${esc(o)}</span></label>`).join('')}</div><span class="err" id="${id}-e"></span></fieldset>`;
+ }
+ let ctl;
+ if (f.type==='select') ctl = `<select id="${id}" name="${id}"><option value="">Elegí una opción</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if (f.type==='textarea') ctl = `<textarea id="${id}" name="${id}" maxlength="1000"></textarea>`;
+ else ctl = `<input type="${f.type}" id="${id}" name="${id}"${f.ph?` placeholder="${esc(f.ph)}"`:''}${f.ac?` autocomplete="${f.ac}"`:''}${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} maxlength="160"${f.type==='number'?' inputmode="numeric"':''}>`;
+ return `<div class="${cls}" data-f="${f.id}"${show}><label class="l${req}" for="${id}">${esc(f.label)}</label>${ctl}${hint}<span class="err" id="${id}-e"></span></div>`;
+};
+for (const t of Object.keys(FORMS)) {
+ $('f-'+t).innerHTML = `<div class="fields">${FORMS[t].map(f=>fieldHtml(t,f)).join('')}</div>
+ <div class="hp" aria-hidden="true"><label for="${t}-web">Web</label><input type="text" id="${t}-web" name="web" tabindex="-1" autocomplete="off"></div>
+ <label class="consent"><input type="checkbox" id="${t}-ok" name="ok"><span>Acepto que Cuadra guarde estos datos para contactarme sobre el lanzamiento y la prueba piloto. Puedo pedir que los borren cuando quiera.</span></label>
+ <span class="err" id="${t}-ok-e"></span>
+ <div class="formfoot"><button class="btn" type="submit">Enviar preinscripción</button><span class="err" id="${t}-send-e" role="alert"></span></div>`;
+}
+
+const val = (t, f) => {
+ const form = $('f-'+t);
+ if (f.type==='checks') return [...form.querySelectorAll(`input[name="${t}-${f.id}"]:checked`)].map(i=>i.value);
+ if (f.type==='radio') return form.querySelector(`input[name="${t}-${f.id}"]:checked`)?.value || '';
+ return ($(`${t}-${f.id}`).value || '').trim();
+};
+const visible = (t, f) => !f.show || f.show[1].includes(val(t, FORMS[t].find(x=>x.id===f.show[0])));
+const applyShow = t => FORMS[t].forEach(f => { if (f.show) $('f-'+t).querySelector(`[data-f="${f.id}"]`).hidden = !visible(t,f); });
+
+let current = 'negocio';
+const setTab = (t, scroll) => {
+ current = t;
+ for (const k of Object.keys(FORMS)) { $('f-'+k).hidden = k!==t; $('t-'+k).setAttribute('aria-selected', k===t); }
+ $('done').hidden = true;
+ $('side').innerHTML = SIDE[t];
+ applyShow(t);
+ if (scroll) $('sumate').scrollIntoView();
+};
+
+/* ---------- storage ---------- */
+let store = null, storeReady;
+const sbLoad = () => new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const localStore = () => {
+ const read = t => { try { return JSON.parse(localStorage.getItem('cuadra-'+t) || '[]'); } catch { return []; } };
+ const write = (t, a) => { try { localStorage.setItem('cuadra-'+t, JSON.stringify(a)); } catch {} };
+ const subs = [];
+ const emit = t => subs.filter(x => x.t===t).forEach(x => x.cb(read(t)));
+ return { mode:'local', needsLogin:false,
+  add: async (t, r) => { const a = read(t); a.push({...r, id: crypto.randomUUID()}); write(t, a); emit(t); },
+  watch: (t, cb) => { subs.push({t, cb}); cb(read(t)); },
+  update: async (t, id, p) => { write(t, read(t).map(r => r.id===id ? {...r, ...p} : r)); emit(t); } };
+};
+storeReady = (async () => {
+ if (CFG.supabaseUrl && CFG.supabaseAnonKey) {
+  try {
+   await sbLoad();
+   const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+   const subs = [];
+   const refresh = async t => { const {data, error} = await sb.from(t).select('*').order('created_at', {ascending:false}).limit(5000); if (error) throw error; subs.filter(x => x.t===t).forEach(x => x.cb(data)); };
+   return store = { mode:'supabase', needsLogin:true, sb,
+    add: async (t, r) => { const {error} = await sb.from(t).insert(r); if (error) throw error; },
+    session: async () => (await sb.auth.getSession()).data.session,
+    login: async (e, p) => { const {error} = await sb.auth.signInWithPassword({email:e, password:p}); if (error) throw error; },
+    logout: () => sb.auth.signOut(),
+    watch: (t, cb, err) => { subs.push({t, cb}); refresh(t).catch(e => err?.(e)); },
+    refresh: () => Promise.all([...new Set(subs.map(x => x.t))].map(refresh)),
+    update: async (t, id, p) => { const {error} = await sb.from(t).update(p).eq('id', id); if (error) throw error; await refresh(t); } };
+  } catch (e) { console.warn('Supabase no disponible', e); }
+ }
+ const db = await Promise.race([window.claude?.use?.('db') ?? null, new Promise(r => setTimeout(() => r(null), 12000))]);
+ if (db) {
+  return store = { mode:'claude', needsLogin:false,
+   add: (t, r) => db.collection(t).add(r),
+   watch: (t, cb, err) => db.collection(t).onSnapshot(s => cb(s.docs.map(d => ({...d.data(), id:d.id})), s.metadata), err),
+   update: (t, id, p) => db.collection(t).doc(id).update(p) };
+ }
+ return store = localStore();
+})();
+storeReady.then(s => {
+ $('modenote').textContent = s.mode==='local' ? 'Modo demo: las preinscripciones se guardan solo en este navegador.' : s.mode==='claude' ? 'Vista previa: las preinscripciones se guardan en la base de esta página.' : '';
+});
+
+/* ---------- validate + submit ---------- */
+const phoneOk = s => s.replace(/\D/g,'').length >= 8;
+const mailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const setErr = (t, f, msg) => { const box = $('f-'+t).querySelector(`[data-f="${f.id}"]`); box.classList.toggle('bad', !!msg); $(`${t}-${f.id}-e`).textContent = msg||''; };
+const validate = t => {
+ let first = null;
+ for (const f of FORMS[t]) {
+  if (!visible(t,f)) { setErr(t,f,''); continue; }
+  const v = val(t,f); let m = '';
+  if (f.req && (Array.isArray(v) ? !v.length : !v)) m = f.type==='checks' ? 'Elegí al menos una opción' : f.type==='radio'||f.type==='select' ? 'Elegí una opción' : 'Completá este dato';
+  else if (f.type==='tel' && v && !phoneOk(v)) m = 'Revisá el número, con código de área';
+  else if (f.type==='email' && v && !mailOk(v)) m = 'Revisá el correo';
+  else if (f.type==='number' && v && (+v < f.min || +v > f.max)) m = f.id==='edad' ? 'Tenés que ser mayor de 18' : 'Revisá el número';
+  setErr(t,f,m); if (m && !first) first = f;
+ }
+ const ok = $(`${t}-ok`).checked;
+ $(`${t}-ok-e`).textContent = ok ? '' : 'Necesitamos tu consentimiento para guardar los datos';
+ if (first) { const el = $('f-'+t).querySelector(`[data-f="${first.id}"] input, [data-f="${first.id}"] select, [data-f="${first.id}"] textarea`); el?.focus(); return false; }
+ if (!ok) { $(`${t}-ok`).focus(); return false; }
+ return true;
+};
+const origen = () => { const q = new URLSearchParams(location.search); return (q.get('utm_source') || q.get('ref') || (document.referrer ? (()=>{ try { return new URL(document.referrer).hostname } catch { return '' } })() : '') || 'directo').slice(0,120); };
+const build = t => {
+ const datos = {};
+ for (const f of FORMS[t]) if (!['nombre','telefono','email','localidad','localidad_otra'].includes(f.id) && visible(t,f)) { const v = val(t,f); if (Array.isArray(v) ? v.length : v) datos[f.id] = f.type==='number' ? +v : v; }
+ const loc = val(t, {id:'localidad', type:'select'});
+ return { tipo:t, nombre: val(t,{id:'nombre'}).slice(0,120), telefono: val(t,{id:'telefono'}).slice(0,40) || null, email: val(t,{id:'email'}).toLowerCase().slice(0,160) || null,
+  localidad: loc==='Otra' ? (val(t,{id:'localidad_otra'}) || 'Otra').slice(0,80) : loc, datos, origen: origen(), consentimiento: true, estado:'nuevo', created_at: new Date().toISOString() };
+};
+document.querySelectorAll('form[data-tipo]').forEach(form => {
+ const t = form.dataset.tipo;
+ form.addEventListener('change', () => applyShow(t));
+ form.addEventListener('submit', async e => {
+  e.preventDefault();
+  $(`${t}-send-e`).textContent = '';
+  if (!validate(t)) return;
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+   if (!$(`${t}-web`).value) {
+    const s = store || await storeReady;
+    const r = build(t);
+    if (s.mode==='supabase') { delete r.estado; delete r.created_at; }
+    await s.add('preinscripciones', r);
+   }
+   form.reset(); applyShow(t);
+   form.hidden = true; $('done').hidden = false;
+   $('done-t').textContent = '¡Listo, recibimos tus datos!';
+   $('done-p').textContent = store?.mode==='supabase' ? 'Te enviamos un correo para confirmar tu dirección. Revisá también la carpeta de spam. Cuando termine el período de selección, te escribimos para contarte cómo sigue.' : 'En la versión publicada acá se envía el correo de confirmación. Cuando termine el período de selección, le escribimos para contarle cómo sigue.';
+   $('done').scrollIntoView({block:'center'});
+  } catch (err) {
+   console.error(err);
+   $(`${t}-send-e`).textContent = err?.code==='quota_exceeded' ? 'No hay más lugar para guardar registros. Avisanos por WhatsApp.' : 'No pudimos guardar tu preinscripción. Probá de nuevo en un momento.';
+  } finally { btn.disabled = false; btn.textContent = 'Enviar preinscripción'; }
+ });
+});
+$('again').addEventListener('click', () => setTab(current));
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setTab(a.dataset.go, true); }));
+
+/* ---------- panel ---------- */
+let rows = [], pf = 'todos', watching = false, openId = null;
+const setStatus = s => $('pstatus').textContent = s;
+$('pfilter').innerHTML = [['todos','Todos'],['negocio','Comercios'],['repartidor','Repartidores'],['interesado','Vecinos']].map(([v,l])=>`<label class="opt"><input type="radio" name="pf" id="pf-${v}" value="${v}"${v==='todos'?' checked':''}><span>${l}</span></label>`).join('');
+$('pestado').innerHTML += ESTADOS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+const day = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
+const fmtDay = k => { const [y,m,d] = k.split('-'); return `${+d}/${+m}`; };
+const fmtDate = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('es-AR',{day:'numeric',month:'short'}) + ' ' + x.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}); };
+const filtered = (ignoreTipo) => {
+ const loc = $('ploc').value, rng = +$('prange').value, since = rng ? Date.now() - rng*864e5 : 0;
+ return rows.filter(r => (ignoreTipo || pf==='todos' || r.tipo===pf) && (!loc || r.localidad===loc) && (!since || new Date(r.created_at) >= since));
+};
+const count = (list, fn) => { const m = new Map(); list.forEach(r => { const v = fn(r); (Array.isArray(v) ? v : v ? [v] : []).forEach(k => m.set(k, (m.get(k)||0)+1)); }); return [...m].sort((a,b)=>b[1]-a[1]); };
+const hbars = (id, pairs) => {
+ const max = Math.max(1, ...pairs.map(p=>p[1]));
+ $(id).innerHTML = pairs.length ? pairs.map(([k,n]) => `<div class="hb"><span>${esc(k)}</span><div class="bar"><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`).join('') : '<p class="nodata">Sin datos todavía.</p>';
+};
+const tip = $('tip');
+const showTip = (e, text) => { tip.textContent = text; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY - 36) + 'px'; };
+document.addEventListener('pointermove', e => { const el = e.target.closest?.('[data-tip]'); if (el) showTip(e, el.dataset.tip); else tip.style.display = 'none'; });
+const render = () => {
+ const all = filtered(true), list = filtered(false);
+ const by = t => all.filter(r => r.tipo===t);
+ const neg = by('negocio'), rep = by('repartidor'), vec = by('interesado');
+ const sel = l => l.filter(r => r.estado==='seleccionado').length;
+ const kpi = (n, label, sub, meta) => `<div class="kpi"><div class="n">${n}</div><div class="s">${label}${sub?` · ${sub}`:''}</div>${meta?`<div class="meter" aria-label="${Math.min(100,Math.round(meta*100))}% de la meta"><i style="width:${Math.min(100,meta*100)}%"></i></div>`:''}</div>`;
+ $('kpis').innerHTML = kpi(neg.length, 'Comercios', `${sel(neg)} de ${CFG.metaNegocios} seleccionados`, sel(neg)/CFG.metaNegocios)
+  + kpi(rep.length, 'Repartidores', `${sel(rep)} de ${CFG.metaRepartidores} seleccionados`, sel(rep)/CFG.metaRepartidores)
+  + kpi(vec.length, 'Vecinos', `${vec.filter(r=>r.datos?.aviso==='Sí').length} quieren aviso`)
+  + kpi(all.length, 'Total', `${all.filter(r=>r.email_verificado).length} con correo verificado`);
+ // días
+ const rng = +$('prange').value || 0;
+ const dates = list.map(r => new Date(r.created_at)).filter(d => !isNaN(d));
+ const start = new Date(); start.setHours(0,0,0,0);
+ const n = rng || Math.max(14, Math.min(120, dates.length ? Math.ceil((start - Math.min(...dates))/864e5)+1 : 14));
+ const keys = Array.from({length:n}, (_,i) => { const d = new Date(start); d.setDate(d.getDate() - (n-1-i)); return day(d); });
+ const cnt = Object.fromEntries(keys.map(k=>[k,0])); list.forEach(r => { const k = day(r.created_at); if (k in cnt) cnt[k]++; });
+ const mx = Math.max(1, ...Object.values(cnt));
+ $('c-days-sub').textContent = `${list.length} preinscripciones · ${pf==='todos' ? 'todos los tipos' : TIPOS[pf].toLowerCase()+'s'}`;
+ $('c-days').innerHTML = `<div class="cols">${keys.map(k=>`<div data-tip="${fmtDay(k)}: ${cnt[k]}"><i style="height:${cnt[k]/mx*100}%"></i></div>`).join('')}</div><div class="axis"><span>${fmtDay(keys[0])}</span><span>máx. ${mx} por día</span><span>hoy</span></div>`;
+ hbars('c-loc', count(list, r => r.localidad));
+ hbars('c-rubro', count(neg, r => r.datos?.rubro));
+ hbars('c-veh', count(rep, r => r.datos?.vehiculo));
+ hbars('c-dieta', count(neg, r => (r.datos?.dieta||[]).filter(x=>x!=='Ninguna por ahora')));
+ hbars('c-antojo', count(vec, r => r.datos?.antojos));
+ hbars('c-piloto', PILOTO.map(p => [p, [...neg,...rep].filter(r => r.datos?.piloto===p).length]));
+ // heatmap
+ const FR = FORMS.repartidor.find(f=>f.id==='franjas').opts;
+ const H = FR.map(f => DIAS.map(d => rep.filter(r => (r.datos?.dias||[]).includes(d) && (r.datos?.franjas||[]).includes(f)).length));
+ const hm = Math.max(1, ...H.flat());
+ $('c-heat').innerHTML = rep.length ? `<div class="heat"><span></span>${DIAS.map(d=>`<span class="h">${d}</span>`).join('')}${FR.map((f,i)=>`<span class="r">${esc(f.split(' (')[0])}</span>${H[i].map((v,j)=>`<span class="c" data-tip="${DIAS[j]} · ${esc(f)}: ${v} repartidor${v===1?'':'es'}" style="background:color-mix(in oklab, #F4B42A ${Math.round(12+v/hm*88)}%, var(--card));color:${v/hm>.55?'#1D1022':'var(--ink)'}">${v||''}</span>`).join('')}`).join('')}</div>` : '<p class="nodata">Sin repartidores todavía.</p>';
+ renderTable(list);
+};
+const nameOf = r => r.tipo==='negocio' && r.datos?.comercio ? `${r.datos.comercio} (${r.nombre})` : r.nombre;
+const LABELS = Object.fromEntries(Object.values(FORMS).flat().map(f=>[f.id,f.label]));
+const renderTable = list => {
+ const q = $('psearch').value.trim().toLowerCase(), est = $('pestado').value;
+ const l = list.filter(r => (!est || r.estado===est) && (!q || [r.nombre, r.telefono, r.email, r.datos?.comercio, r.localidad].join(' ').toLowerCase().includes(q))).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
+ $('ptempty').hidden = !!l.length;
+ const tb = $('ptable').tBodies[0];
+ if (tb.contains(document.activeElement) && document.activeElement.tagName==='TEXTAREA') return;
+ tb.innerHTML = l.map(r => `<tr class="row" data-id="${esc(r.id)}"><td>${esc(fmtDate(r.created_at))}</td><td><span class="tag${r.estado==='seleccionado'?' sel':''}">${esc(TIPOS[r.tipo]||r.tipo)}</span></td><td>${esc(nameOf(r))}</td><td>${esc(r.localidad)}</td><td>${esc(r.telefono||'')}${r.telefono&&r.email?'<br>':''}${esc(r.email||'')}${r.email_verificado?' <span class="tag sel">verificado</span>':''}</td><td><select data-est="${esc(r.id)}" aria-label="Estado">${ESTADOS.map(([v,lab])=>`<option value="${v}"${r.estado===v?' selected':''}>${lab}</option>`).join('')}</select></td></tr>${openId===r.id?detailRow(r):''}`).join('');
+};
+const detailRow = r => `<tr><td colspan="6"><div class="detail"><dl>${Object.entries(r.datos||{}).map(([k,v])=>`<dt>${esc(LABELS[k]||k)}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)}</dd>`).join('')}<dt>Origen</dt><dd>${esc(r.origen||'')}</dd></dl><label class="l" for="nota-${esc(r.id)}">Notas internas</label><textarea id="nota-${esc(r.id)}" data-nota="${esc(r.id)}">${esc(r.notas||'')}</textarea><div class="formfoot"><button class="btn sm" type="button" data-save="${esc(r.id)}">Guardar nota</button>${r.telefono?`<a class="btn ghost sm" href="https://wa.me/${esc((r.telefono.replace(/\D/g,'').replace(/^0/,'').startsWith('54')?'':'549')+r.telefono.replace(/\D/g,'').replace(/^0/,''))}">Escribir por WhatsApp</a>`:''}<span class="hint" id="ns-${esc(r.id)}"></span></div></div></td></tr>`;
+$('ptable').addEventListener('click', async e => {
+ if (e.target.closest('select,textarea,a,.detail')) {
+  const b = e.target.closest('[data-save]');
+  if (b) { const id = b.dataset.save; try { await store.update('preinscripciones', id, {notas: $('nota-'+id).value.slice(0,2000)}); const r = rows.find(x=>x.id===id); if (r) r.notas = $('nota-'+id).value; $('ns-'+id).textContent = 'Guardado'; } catch { $('ns-'+id).textContent = 'No se pudo guardar'; } }
+  return;
+ }
+ const tr = e.target.closest('tr.row'); if (!tr) return;
+ openId = openId===tr.dataset.id ? null : tr.dataset.id; renderTable(filtered(false));
+});
+$('ptable').addEventListener('change', async e => {
+ const s = e.target.closest('[data-est]'); if (!s) return;
+ const r = rows.find(x=>x.id===s.dataset.est); const prev = r?.estado;
+ try { if (r) r.estado = s.value; render(); await store.update('preinscripciones', s.dataset.est, {estado: s.value}); }
+ catch { if (r) r.estado = prev; render(); setStatus('No se pudo cambiar el estado.'); }
+});
+['ploc','prange','psearch','pestado'].forEach(id => $(id).addEventListener('input', render));
+$('pfilter').addEventListener('change', e => { pf = e.target.value; render(); });
+const csv = () => {
+ const keys = [...new Set(rows.flatMap(r => Object.keys(r.datos||{})))];
+ const head = ['fecha','tipo','nombre','telefono','email','localidad','estado','notas','origen',...keys];
+ const q = v => { const s = Array.isArray(v) ? v.join(' | ') : String(v ?? ''); return /[",\n;]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
+ return [head.join(','), ...filtered(false).map(r => [r.created_at, TIPOS[r.tipo]||r.tipo, r.nombre, r.telefono, r.email, r.localidad, r.estado, r.notas, r.origen, ...keys.map(k=>r.datos?.[k])].map(q).join(','))].join('\n');
+};
+$('copycsv').addEventListener('click', async () => { try { await navigator.clipboard.writeText(csv()); setStatus('CSV copiado. Pegalo en una planilla.'); } catch { setStatus('No se pudo copiar.'); } });
+$('dlcsv').addEventListener('click', async () => { const fn = `cuadra-preinscripciones-${day(new Date())}.csv`; const dl = await (window.claude?.use?.('downloads') ?? null); if (dl) { try { await dl.save({filename: fn, data: '\ufeff'+csv()}); setStatus('CSV descargado.'); } catch { setStatus('Descarga cancelada. Podés usar "Copiar CSV".'); } return; } try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+csv()], {type:'text/csv'})); a.download = fn; a.click(); setStatus('Si la descarga no arrancó, usá "Copiar CSV".'); } catch { setStatus('La descarga no está disponible acá: usá "Copiar CSV".'); } });
+const fillLocs = () => { const cur = $('ploc').value; const ls = [...new Set(rows.map(r=>r.localidad).filter(Boolean))].sort(); $('ploc').innerHTML = `<option value="">Todas las localidades</option>${ls.map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('')}`; };
+const startWatch = () => {
+ if (watching) return; watching = true;
+ $('pbody').hidden = false; $('loginbox').hidden = true;
+ let timer = setTimeout(() => setStatus(rows.length ? 'Puede que los datos no estén al día.' : 'Todavía no se pueden leer los registros.'), 10000);
+ store.watch('preinscripciones', (list, meta) => {
+  if (!meta?.fromCache) { clearTimeout(timer); }
+  rows = list.filter(r => r && r.tipo);
+  fillLocs(); render();
+  setStatus(`${rows.length} registro${rows.length===1?'':'s'} · ${store.mode==='supabase'?'Supabase':store.mode==='claude'?'base de la vista previa':'modo demo (este navegador)'} · actualizado ${new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}`);
+ }, err => { clearTimeout(timer); setStatus('No se pudieron leer los registros.'); });
+ store.watch('comentarios', list => { coms = list.filter(c => c && c.texto); renderComs(); }, () => {});
+ if (store.mode==='supabase') { $('logout').hidden = false; setInterval(() => store.refresh().catch(()=>{}), 60000); }
+};
+const openPanel = async () => {
+ const s = store || await storeReady;
+ if (s.needsLogin && !(await s.session())) { $('loginbox').hidden = false; $('pbody').hidden = true; setStatus('Solo para el equipo de Cuadra.'); return; }
+ startWatch();
+};
+$('loginf').addEventListener('submit', async e => { e.preventDefault(); $('lerr').textContent = ''; try { await store.login($('lemail').value, $('lpass').value); $('lpass').value = ''; startWatch(); } catch { $('lerr').textContent = 'Correo o contraseña incorrectos.'; } });
+$('logout').addEventListener('click', async () => { await store.logout(); location.hash = '#inicio'; location.reload(); });
+
+
+/* ---------- comentarios ---------- */
+$('c-stars').innerHTML = [5,4,3,2,1].map(n => `<label class="opt"><input type="radio" name="c-estrellas" id="c-st-${n}" value="${n}"><span>${'★'.repeat(n)} ${n}</span></label>`).join('');
+const stars = n => '★'.repeat(n) + '☆'.repeat(5-n);
+const comCard = (c, admin) => `<div class="com"><div class="who"><span>${esc(c.nombre)}${c.localidad?` · <span class="hint">${esc(c.localidad)}</span>`:''}</span><span class="st" aria-label="${+c.estrellas} de 5">${stars(Math.max(1,Math.min(5,+c.estrellas||0)))}</span></div><p>${esc(c.texto)}</p><div class="hint">${esc(fmtDate(c.created_at))}${admin?` · ${esc(c.estado)}`:''}</div>${admin?`<div class="act">${c.estado!=='aprobado'?`<button class="btn sm" type="button" data-com="${esc(c.id)}" data-v="aprobado">Aprobar</button>`:''}${c.estado!=='rechazado'?`<button class="btn ghost sm" type="button" data-com="${esc(c.id)}" data-v="rechazado">${c.estado==='aprobado'?'Despublicar':'Rechazar'}</button>`:''}</div>`:''}</div>`;
+const showPublic = list => {
+ const ok = list.filter(c => c.estado==='aprobado').sort((a,b) => String(b.created_at).localeCompare(String(a.created_at)));
+ if (!ok.length) return;
+ const avg = ok.reduce((s,c) => s + (+c.estrellas||0), 0) / ok.length;
+ $('com-sum').textContent = `${ok.length} comentario${ok.length===1?'':'s'} · ${avg.toFixed(1).replace('.',',')} de 5`;
+ $('com-list').innerHTML = ok.slice(0,20).map(c => comCard(c)).join('');
+};
+storeReady.then(s => { if (s.mode==='supabase') s.sb.from('comentarios').select('id,created_at,nombre,localidad,texto,estrellas,estado').eq('estado','aprobado').order('created_at',{ascending:false}).limit(20).then(({data}) => data && showPublic(data)); else s.watch('comentarios', showPublic, () => {}); });
+$('f-com').addEventListener('submit', async e => {
+ e.preventDefault();
+ const nombre = $('c-nombre').value.trim(), texto = $('c-texto').value.trim(), est = +(document.querySelector('input[name="c-estrellas"]:checked')?.value || 0);
+ const chk = [['nombre', nombre.length < 2 ? 'Contanos tu nombre' : ''], ['estrellas', est ? '' : 'Elegí un puntaje'], ['texto', texto.length < 5 ? 'Escribí tu comentario' : '']];
+ chk.forEach(([k,m]) => { $('f-com').querySelector(`[data-c="${k}"]`).classList.toggle('bad', !!m); $(`c-${k}-e`).textContent = m; });
+ const bad = chk.find(x => x[1]); if (bad) { ($(`c-${bad[0]}`) || $('c-st-5')).focus(); return; }
+ const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+ try {
+  if (!$('c-web').value) { const s = store || await storeReady; const r = {nombre: nombre.slice(0,60), localidad: $('c-localidad').value || null, texto: texto.slice(0,600), estrellas: est, estado:'pendiente'}; if (s.mode!=='supabase') r.created_at = new Date().toISOString(); await s.add('comentarios', r); }
+  e.target.reset(); $('c-msg').textContent = '¡Gracias! Lo publicamos cuando lo revisemos.';
+ } catch { $('c-msg').textContent = 'No pudimos enviar tu comentario. Probá de nuevo.'; }
+ finally { btn.disabled = false; }
+});
+let coms = [];
+const renderComs = () => {
+ const pend = coms.filter(c => c.estado==='pendiente').length;
+ $('pcom-sub').textContent = `${coms.length} en total · ${pend} pendiente${pend===1?'':'s'} de revisión`;
+ const order = {pendiente:0, aprobado:1, rechazado:2};
+ $('pcom').innerHTML = coms.length ? [...coms].sort((a,b) => (order[a.estado]-order[b.estado]) || String(b.created_at).localeCompare(String(a.created_at))).map(c => comCard(c, true)).join('') : '<p class="nodata">Todavía no hay comentarios.</p>';
+};
+$('pcom').addEventListener('click', async e => {
+ const b = e.target.closest('[data-com]'); if (!b) return;
+ b.disabled = true;
+ try { await store.update('comentarios', b.dataset.com, {estado: b.dataset.v}); } catch { setStatus('No se pudo cambiar el comentario.'); b.disabled = false; }
+});
+
+/* ---------- routing ---------- */
+const route = () => {
+ const h = location.hash.slice(1);
+ const isPanel = h==='panel';
+ document.body.classList.toggle('is-panel', isPanel);
+ if (isPanel) { scrollTo(0,0); openPanel(); }
+ else if (FORMS[h]) setTab(h, true);
+ else if (h==='verificado' || h==='verificacion-fallida') { $('sumate').scrollIntoView(); $('formwrap').querySelectorAll('form').forEach(f=>f.hidden=true); $('done').hidden=false; $('again').hidden=false; $('done-t').textContent = h==='verificado' ? '¡Correo confirmado!' : 'El enlace no es válido o ya se usó'; $('done-p').textContent = h==='verificado' ? 'Gracias. Cuando termine el período de selección, te escribimos para contarte cómo sigue.' : 'Si ya confirmaste tu correo, no tenés que hacer nada más.'; }
+};
+addEventListener('hashchange', route);
+setTab('negocio');
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
