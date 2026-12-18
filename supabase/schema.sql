@@ -52,6 +52,16 @@ alter table public.preinscripciones enable row level security;
 alter table public.comentarios      enable row level security;
 alter table public.admins           enable row level security;
 
+-- Permisos base de cada tabla. Los proyectos nuevos de Supabase no los dan solos a las tablas
+-- creadas por SQL; sin esto todo falla con "permission denied". Quién ve qué fila lo deciden las políticas de abajo.
+grant usage on schema public to anon, authenticated;
+grant insert on public.preinscripciones to anon, authenticated;
+grant select, update, delete on public.preinscripciones to authenticated;
+grant select, insert on public.comentarios to anon, authenticated;
+grant update, delete on public.comentarios to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.es_admin() to anon, authenticated;
+
 -- Cualquiera puede preinscribirse, pero no leer ni tocar estado/notas
 drop policy if exists "preinscribirse" on public.preinscripciones;
 create policy "preinscribirse" on public.preinscripciones for insert to anon, authenticated
